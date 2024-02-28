@@ -1,0 +1,8 @@
+.Lane {
+  background-color: lightblue;
+  padding: 10px;
+}
+.Lane h2 {
+  text-align: center;
+  border-bottom: 1px solid grey;
+}
