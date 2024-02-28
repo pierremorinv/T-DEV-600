@@ -17,4 +17,4 @@ COPY . .
 EXPOSE 3000
 
 # Commande pour démarrer l'application React en mode développement
-CMD ["npm", "start"]
+CMD ["npm", "run", "dev"]
