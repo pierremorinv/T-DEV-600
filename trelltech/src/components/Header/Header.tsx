@@ -1,5 +1,6 @@
 import { Fragment } from 'react'
 import { Disclosure, Menu, Transition } from '@headlessui/react'
+
 const navigation = [
   { name: 'Dashboard', href: '#', current: true },
   { name: 'Team', href: '#', current: false },
@@ -12,7 +13,7 @@ function classNames(...classes: string[]) {
 
 export default function Header() {
   return (
-    <Disclosure as="nav" className="bg-gray">
+    <Disclosure as="nav" className="bg-white">
       {() => (
         <>
           <div className="mx-auto px-2 sm:px-6 lg:px-8 justify-center">
@@ -20,7 +21,7 @@ export default function Header() {
               <div className="absolute inset-y-0 left-0 flex items-center sm:hidden">
 
               </div>
-              <div className="flex flex-shrink-0 items-center ">
+              <div className="flex flex-shrink-0 items-center">
                 <img
                   className="h-16 w-auto"
                   src="../../public/logo.png"
@@ -36,7 +37,7 @@ export default function Header() {
                         key={item.name}
                         href={item.href}
                         className={classNames(
-                          item.current ? 'bg-gray-900 text-white items-center ' : 'text-white hover:bg-gray-700 hover:text-pink',
+                          item.current ? 'bg-gray2 text-gray items-center hover:text-orange ' : 'text-gray hover:text-orange',
                           'rounded-md px-3 py-2 text-sm font-medium'
                         )}
                         aria-current={item.current ? 'page' : undefined}
@@ -52,12 +53,12 @@ export default function Header() {
                 {/* Profile dropdown */}
                 <Menu as="div" className="relative ml-3">
                   <div>
-                    <Menu.Button className="relative flex rounded-full bg-gray-800 text-sm focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-800">
+                    <Menu.Button className="relative flex rounded-full hover:border-orange text-sm focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset">
                       <span className="absolute -inset-1.5" />
                       <span className="sr-only">Open user menu</span>
                       <img
                         className="h-8 w-8 rounded-full"
-                        src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+                        src="../../public/cat.jpg"
                         alt=""
                       />
                     </Menu.Button>
@@ -76,7 +77,7 @@ export default function Header() {
                         {({ active }) => (
                           <a
                             href="#"
-                            className={classNames(active ? 'bg-gray-100' : '', 'block px-4 py-2 text-sm text-gray-700')}
+                            className={classNames(active ? 'bg' : '', 'block px-4 py-2 text-sm text-gray hover:text-orange')}
                           >
                             Your Profile
                           </a>
@@ -86,7 +87,7 @@ export default function Header() {
                         {({ active }) => (
                           <a
                             href="#"
-                            className={classNames(active ? 'bg-gray-100' : '', 'block px-4 py-2 text-sm text-gray-700')}
+                            className={classNames(active ? 'bg' : '', 'block px-4 py-2 text-sm text-gray hover:text-orange')}
                           >
                             Settings
                           </a>
@@ -96,7 +97,7 @@ export default function Header() {
                         {({ active }) => (
                           <a
                             href="#"
-                            className={classNames(active ? 'bg-gray-100' : '', 'block px-4 py-2 text-sm text-gray-700')}
+                            className={classNames(active ? 'bg' : '', 'block px-4 py-2 text-sm text-gray hover:text-orange')}
                           >
                             Sign out
                           </a>
@@ -117,7 +118,7 @@ export default function Header() {
                   as="a"
                   href={item.href}
                   className={classNames(
-                    item.current ? 'bg-gray-900 text-white' : 'text-white hover:bg-gray-700 hover:text-pink',
+                    item.current ? 'bg-orange text-white' : 'text-white hover:bg-orange hover:text-orange',
                     'block rounded-md px-3 py-2 text-base font-medium'
                   )}
                   aria-current={item.current ? 'page' : undefined}
