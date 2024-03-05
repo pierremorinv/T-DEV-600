@@ -1,5 +1,5 @@
 # Utiliser l'image Node.js alpine comme base
-FROM node:21-alpine
+FROM node:18-alpine
 
 # Définir le répertoire de travail dans le conteneur
 WORKDIR /src
@@ -14,7 +14,7 @@ RUN npm install
 COPY . .
 
 # Exposer le port 3000 pour accéder à l'application React
-EXPOSE 3000
+EXPOSE 5173
 
 # Commande pour démarrer l'application React en mode développement
 CMD ["npm", "run", "dev"]
