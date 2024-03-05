@@ -1,5 +1,8 @@
 import "./Lane.css";
 import Task from "../Task/Task";
+import {
+  Card,
+} from "@material-tailwind/react";
 
 type LaneProps = {
   id: number;
@@ -29,21 +32,23 @@ export default function Lane({
       onDragOver={handleOnDragOver}
       onDrop={(event) => handleOnDrop(event, id)}
     >
-      <h2>{title}</h2>
-      <div>
-        {tasks.map((task) => {
-          return (
-            <Task
-              key={task.id}
-              id={task.id}
-              title={task.title}
-              body={task.body}
-              laneId={task.laneId}
-              handleOnDragStart={handleOnDragStart}
-            />
-          );
-        })}
-      </div>
+      <Card className="p-4 grid gap-y-0 bg-gray text-gray2" placeholder={undefined}>
+        <h2>{title}</h2>
+        <div>
+          {tasks.map((task) => {
+            return (
+              <Task
+                key={task.id}
+                id={task.id}
+                title={task.title}
+                body={task.body}
+                laneId={task.laneId}
+                handleOnDragStart={handleOnDragStart}
+              />
+            );
+          })}
+        </div>
+      </Card>
     </div>
   );
 }
