@@ -33,31 +33,31 @@ export default function Board() {
     {
       id: 1,
       title: "Task 1",
-      body: "Lorem sium asdertt szz ",
+      body: "Lorem sium asdertt szz 1",
       laneId: 1,
     },
     {
       id: 2,
       title: "Task 2",
-      body: "Lorem ipsum vvvv sium asdertt szz",
+      body: "Lorem ipsum vvvv sium asdertt szz 2",
       laneId: 1,
     },
     {
       id: 3,
       title: "Task 3",
-      body: "Lorem saafffium asdertt szz",
+      body: "Lorem saafffium asdertt szz 3",
       laneId: 2,
     },
     {
       id: 4,
       title: "Task 4",
-      body: "Lorem uyyttrr  sium ertt szz",
+      body: "Lorem uyyttrr  sium ertt szz 4",
       laneId: 3,
     },
     {
       id: 5,
       title: "Task 5",
-      body: "Lorem sium ertt szz",
+      body: "Lorem sium ertt szz 5",
       laneId: 4,
     },
   ]);
