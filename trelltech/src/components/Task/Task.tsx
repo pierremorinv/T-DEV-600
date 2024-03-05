@@ -39,7 +39,7 @@ export default function Task({
       draggable
       onDragStart={(event) => handleOnDragStart(event, id)}
     >
-      <Card className="mt-3 w-70 grid gap-y-0 grid-row-2 p-0" placeholder={undefined}>
+      <Card className="mt-3 w-70 grid gap-y-0 grid-row-2 p-0 opacity-100" placeholder={undefined}>
         <CardBody placeholder={undefined}>
           <Typography variant="h5" color="gray" className="mt-1 text-gray pt-0" placeholder={undefined}>
             {/* {id} */}
