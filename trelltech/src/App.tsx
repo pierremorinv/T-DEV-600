@@ -1,13 +1,11 @@
 import "./App.css";
-import Board from "./components/Board/Board";
-import Header from "./components/Header/Header";
+import HomePage from "./layout/HomePage/HomePage";
 function App() {
   return (
     <div className="App">
-      <Header />
-      <Board />
+      <HomePage />
     </div>
   );
 }
 
-export default App
+export default App;
