@@ -1,5 +1,5 @@
 export interface LaneModel {
-  id: number;
+  id: string;
   name: string;
   url: string;
 }

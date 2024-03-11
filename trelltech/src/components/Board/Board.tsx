@@ -1,8 +1,7 @@
 import "./Board.css";
-// import { useState } from "react";
 import useBoards from "../../Services/FetchData";
-import { LaneModel } from "../../models/LaneModel";
 import Lane from "../Lane/Lane";
+import { LaneModel } from "../../models/LaneModel";
 
 // function handleOnDragStart(event: React.DragEvent, id: number) {
 //   console.log("drag event started", { id });
@@ -14,39 +13,6 @@ import Lane from "../Lane/Lane";
 // }
 
 export default function Board() {
-  // const [Tasks, setTasks] = useState([
-  //   {
-  //     id: 1,
-  //     title: "Task 1",
-  //     body: "Lorem sium asdertt szz 1",
-  //     laneId: 1,
-  //   },
-  //   {
-  //     id: 2,
-  //     title: "Task 2",
-  //     body: "Lorem ipsum vvvv sium asdertt szz 2",
-  //     laneId: 1,
-  //   },
-  //   {
-  //     id: 3,
-  //     title: "Task 3",
-  //     body: "Lorem saafffium asdertt szz 3",
-  //     laneId: 2,
-  //   },
-  //   {
-  //     id: 4,
-  //     title: "Task 4",
-  //     body: "Lorem uyyttrr  sium ertt szz 4",
-  //     laneId: 3,
-  //   },
-  //   {
-  //     id: 5,
-  //     title: "Task 5",
-  //     body: "Lorem sium ertt szz 5",
-  //     laneId: 4,
-  //   },
-  // ]);
-
   // function handleOnDrop(event: React.DragEvent, laneId: number) {
   //   const id = event.dataTransfer.getData("id");
   //   const task = Tasks.find((task) => task.id === Number(id));
@@ -62,10 +28,9 @@ export default function Board() {
   if (status === "loading") {
     return <div>Loading...</div>;
   }
-  // Import React
-
-  // ...
-
+  if (status === "error") {
+    return <div>Error fetching</div>;
+  }
   return (
     <div className="Board">
       {data &&

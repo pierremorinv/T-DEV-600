@@ -1,6 +1,9 @@
 import "./Lane.css";
-// import Task from "../Task/Task";
-// import { Card } from "@material-tailwind/react";
+import useCards from "../../Services/FetchCards";
+import Task from "../Task/Task";
+import { TaskModel } from "../../models/TaskModel";
+import { Card } from "@material-tailwind/react";
+import { useEffect } from "react";
 
 // type LaneProps = {
 //   id: number;
@@ -53,10 +56,47 @@ import "./Lane.css";
 //     </div>
 //   );
 // }
-export default function Lane({ title }: { title: string }) {
+export default function Lane({ title }: { title: string }, laneId: string) {
+  const { data, status } = useCards();
+
+  useEffect(() => {
+    console.log("Ladataaaane");
+    console.log(data);
+  }, [data]);
+
+  if (status === "loading") {
+    return <div>Loading...</div>;
+  }
+  if (status === "error") {
+    return <div>Error fetching data</div>;
+  }
   return (
     <div className="Lane">
-      <h2>{title}</h2>
+      <Card
+        className="p-4 grid gap-y-0 bg-gray text-gray2"
+        placeholder={undefined}
+      >
+        <h2>{title}</h2>
+        {data ? (
+          data
+            .filter(
+              (card: TaskModel) => String(card.idBoard) === String(laneId)
+            )
+            .map((card: TaskModel) => {
+              console.log(card.idBoard);
+              return (
+                <Task
+                  id={card.id}
+                  name={card.name}
+                  laneId={laneId}
+                  idBoard={card.idBoard}
+                />
+              );
+            })
+        ) : (
+          <div>Loading...</div>
+        )}
+      </Card>
     </div>
   );
 }
