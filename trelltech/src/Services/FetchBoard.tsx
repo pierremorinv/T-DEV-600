@@ -1,6 +1,6 @@
 import { useQuery } from "react-query";
 
-const fetchBoards = async () => {
+const getBoards = async () => {
   const apiKey: string = import.meta.env.VITE_APP_TRELLO_API_KEY ?? "";
   const id: string = import.meta.env.VITE_APP_TRELLO_ID ?? "";
   const token: string = import.meta.env.VITE_APP_TOKEN ?? "";
@@ -21,5 +21,5 @@ const fetchBoards = async () => {
 };
 
 export default function useBoards() {
-  return useQuery("boards", fetchBoards);
+  return useQuery("boards", getBoards);
 }

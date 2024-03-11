@@ -10,7 +10,7 @@ export default {
       colors: {
         'gray': '#404040',
         "orange": "#FFA62B",
-        "bleu": "#489FB5",
+        "bleu": "#16697A",
         'gray2': '#EDE7E3',
         "bleu2": "#82C0CC",
       }

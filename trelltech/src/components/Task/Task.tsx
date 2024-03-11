@@ -89,10 +89,15 @@ TaskModel) {
               <Button
                 variant="gradient"
                 className=" rounded-full hover:bg-gray2 text-gray items-center borde:none hover:border-gray2 flex gap-2 focus:outline-none"
+<<<<<<< HEAD
                 onClick={() => handleOpen(null)}
                 placeholder={undefined}
               >
                 <span>Confirm</span>
+=======
+                onClick={() => handleOpen(null)} placeholder={undefined}              >
+                <span>Return</span>
+>>>>>>> 951227776fce783b6a50aaecd8c51c139a74484e
               </Button>
             </DialogFooter>
           </Dialog>
