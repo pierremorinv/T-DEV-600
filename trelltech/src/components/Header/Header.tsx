@@ -13,7 +13,7 @@ function classNames(...classes: string[]) {
 
 export default function Header() {
   return (
-    <Disclosure as="nav" className="bg-white">
+    <Disclosure as="nav" className="bg-white ">
       {() => (
         <>
           <div className="mx-auto px-2 sm:px-6 lg:px-8 justify-center">
@@ -37,7 +37,7 @@ export default function Header() {
                         key={item.name}
                         href={item.href}
                         className={classNames(
-                          item.current ? 'bg-gray2 text-gray items-center hover:text-orange ' : 'text-gray hover:text-orange',
+                          item.current ? 'bg-gray2 text-gray items-center hover:text-bleu ' : 'text-gray hover:text-bleu',
                           'rounded-md px-3 py-2 text-sm font-medium'
                         )}
                         aria-current={item.current ? 'page' : undefined}
@@ -53,7 +53,7 @@ export default function Header() {
                 {/* Profile dropdown */}
                 <Menu as="div" className="relative ml-3">
                   <div>
-                    <Menu.Button className="relative flex rounded-full hover:border-orange text-sm focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset">
+                    <Menu.Button className="relative flex rounded-full hover:border-bleu text-sm focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset">
                       <span className="absolute -inset-1.5" />
                       <span className="sr-only">Open user menu</span>
                       <img
@@ -77,7 +77,7 @@ export default function Header() {
                         {({ active }) => (
                           <a
                             href="#"
-                            className={classNames(active ? 'bg' : '', 'block px-4 py-2 text-sm text-gray hover:text-orange')}
+                            className={classNames(active ? 'bg' : '', 'block px-4 py-2 text-sm text-gray hover:text-bleu')}
                           >
                             Your Profile
                           </a>
@@ -87,7 +87,7 @@ export default function Header() {
                         {({ active }) => (
                           <a
                             href="#"
-                            className={classNames(active ? 'bg' : '', 'block px-4 py-2 text-sm text-gray hover:text-orange')}
+                            className={classNames(active ? 'bg' : '', 'block px-4 py-2 text-sm text-gray hover:text-bleu')}
                           >
                             Settings
                           </a>
@@ -97,7 +97,7 @@ export default function Header() {
                         {({ active }) => (
                           <a
                             href="#"
-                            className={classNames(active ? 'bg' : '', 'block px-4 py-2 text-sm text-gray hover:text-orange')}
+                            className={classNames(active ? 'bg' : '', 'block px-4 py-2 text-sm text-gray hover:text-bleu')}
                           >
                             Sign out
                           </a>
@@ -118,7 +118,7 @@ export default function Header() {
                   as="a"
                   href={item.href}
                   className={classNames(
-                    item.current ? 'bg-orange text-white' : 'text-white hover:bg-orange hover:text-orange',
+                    item.current ? 'bg-bleu text-white' : 'text-white hover:bg-bleu hover:text-bleu',
                     'block rounded-md px-3 py-2 text-base font-medium'
                   )}
                   aria-current={item.current ? 'page' : undefined}
