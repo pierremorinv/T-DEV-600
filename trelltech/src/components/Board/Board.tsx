@@ -1,6 +1,6 @@
 import "./Board.css";
 // import { useState } from "react";
-import useBoards from "../../Services/FetchData";
+import useBoards from "../../Services/FetchBoard";
 import { LaneModel } from "../../models/LaneModel";
 import Lane from "../Lane/Lane";
 

@@ -64,7 +64,7 @@ export default function Task({
                 variant="gradient"
                 className=" rounded-full hover:bg-gray2 text-gray items-center borde:none hover:border-gray2 flex gap-2 focus:outline-none"
                 onClick={() => handleOpen(null)} placeholder={undefined}              >
-                <span>Confirm</span>
+                <span>Return</span>
               </Button>
             </DialogFooter>
           </Dialog>
