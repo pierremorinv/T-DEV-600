@@ -13,32 +13,25 @@ import {
 } from "@material-tailwind/react";
 import "./Task.css";
 import { TaskModel } from "../../models/TaskModel";
-import { useEffect } from "react";
+// import { useEffect } from "react";
 
 export default function Task({
   id,
   name,
-  idList,
-}: // body,
-// handleOnDragStart,
-TaskModel) {
+  // idList,
+  handleOnDragStart,
+  handleOnDragOver,
+}: TaskModel) {
   const [size, setSize] = React.useState(null);
 
   const handleOpen = (value: any) => setSize(value);
-  useEffect(() => {
-    console.log("Task", id, name, idList);
-  }, []);
 
   return (
-    // <div className="Task">
-    //   <p>
-    //     <h2>{name}</h2>
-    //   </p>
-    // </div>
     <div
       className="Task"
-      // draggable
-      // onDragStart={(event) => handleOnDragStart(event, id)}
+      draggable
+      onDragStart={(event) => handleOnDragStart(event, id)}
+      onDragOver={handleOnDragOver}
     >
       <Card
         className="mt-3 w-70 grid gap-y-0 grid-row-2 p-0 opacity-100"
@@ -51,7 +44,6 @@ TaskModel) {
             className="mt-1 text-gray pt-0"
             placeholder={undefined}
           >
-            {/* {id} */}
             {name}
           </Typography>
         </CardBody>
