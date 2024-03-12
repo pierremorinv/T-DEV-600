@@ -72,6 +72,7 @@ export default function Task({
       if (!res.ok) {
         throw new Error("Network response was not ok");
       }
+      getData();
       return data;
     } catch (error) {
       console.error(error);
