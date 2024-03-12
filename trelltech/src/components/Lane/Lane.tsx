@@ -47,11 +47,13 @@ export default function Lane({
             })
             .map((card: TaskModel, i: number) => {
               return (
+
                 <Task
                   key={i}
                   id={card.id}
                   name={card.name}
                   idList={card.idList}
+                   desc={card.desc}
                   handleOnDragStart={handleOnDragStart}
                   handleOnDragOver={handleOnDragOver}
                   handleOnDrop={(event, laneId) =>
