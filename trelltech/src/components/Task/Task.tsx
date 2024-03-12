@@ -18,7 +18,7 @@ import { useEffect } from "react";
 export default function Task({
   id,
   name,
-  laneId,
+  idList,
 }: // body,
 // handleOnDragStart,
 TaskModel) {
@@ -26,7 +26,7 @@ TaskModel) {
 
   const handleOpen = (value: any) => setSize(value);
   useEffect(() => {
-    console.log("Task", id, name, laneId);
+    console.log("Task", id, name, idList);
   }, []);
 
   return (
@@ -81,7 +81,7 @@ TaskModel) {
                 className="mt-1 text-gray pt-0"
                 placeholder={undefined}
               >
-                fghj {laneId} {id}
+                fghj {id}
                 {/* {body} */}
               </Typography>
             </DialogBody>
@@ -89,15 +89,10 @@ TaskModel) {
               <Button
                 variant="gradient"
                 className=" rounded-full hover:bg-gray2 text-gray items-center borde:none hover:border-gray2 flex gap-2 focus:outline-none"
-<<<<<<< HEAD
                 onClick={() => handleOpen(null)}
                 placeholder={undefined}
               >
-                <span>Confirm</span>
-=======
-                onClick={() => handleOpen(null)} placeholder={undefined}              >
                 <span>Return</span>
->>>>>>> 951227776fce783b6a50aaecd8c51c139a74484e
               </Button>
             </DialogFooter>
           </Dialog>

@@ -1,11 +1,5 @@
 import "./Board.css";
-<<<<<<< HEAD
-import useBoards from "../../Services/FetchData";
-=======
-// import { useState } from "react";
 import useBoards from "../../Services/FetchBoard";
-import { LaneModel } from "../../models/LaneModel";
->>>>>>> 951227776fce783b6a50aaecd8c51c139a74484e
 import Lane from "../Lane/Lane";
 import { LaneModel } from "../../models/LaneModel";
 
@@ -40,9 +34,12 @@ export default function Board() {
   return (
     <div className="Board">
       {data &&
-        data.map((board: LaneModel) => (
-          <Lane key={board.id} title={board.name} /> // Use the Lane component as a value
-        ))}
+        data.map(
+          (board: LaneModel, i: number) => (
+            console.log("Board", board.id),
+            (<Lane key={i} boardId={board.id} title={board.name} />) // Use the Lane component as a value
+          )
+        )}
     </div>
   );
 }

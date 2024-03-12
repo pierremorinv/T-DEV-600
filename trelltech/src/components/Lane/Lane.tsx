@@ -56,12 +56,19 @@ import { useEffect } from "react";
 //     </div>
 //   );
 // }
-export default function Lane({ title }: { title: string }, laneId: string) {
+
+interface LaneProps {
+  title: string;
+  boardId: string;
+}
+
+export default function Lane({ title, boardId }: LaneProps) {
   const { data, status } = useCards();
 
   useEffect(() => {
     console.log("Ladataaaane");
     console.log(data);
+    console.log(boardId);
   }, [data]);
 
   if (status === "loading") {
@@ -79,22 +86,18 @@ export default function Lane({ title }: { title: string }, laneId: string) {
         <h2>{title}</h2>
         {data ? (
           data
-            .filter(
-              (card: TaskModel) => String(card.idBoard) === String(laneId)
-            )
+            .filter((card: TaskModel) => {
+              console.log(card.idList + " compared with " + boardId);
+              return card.idList === boardId;
+            })
             .map((card: TaskModel) => {
-              console.log(card.idBoard);
+              console.log(boardId);
               return (
-                <Task
-                  id={card.id}
-                  name={card.name}
-                  laneId={laneId}
-                  idBoard={card.idBoard}
-                />
+                <Task id={card.id} name={card.name} idList={card.idList} />
               );
             })
         ) : (
-          <div>Loading...</div>
+          <div>Loading... ",</div>
         )}
       </Card>
     </div>
