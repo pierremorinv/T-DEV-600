@@ -1,45 +1,91 @@
+import { useState, useEffect } from "react";
 import "./Board.css";
 import useBoards from "../../Services/FetchBoard";
+import useCards from "../../Services/FetchCards"; // Suppose you have a service to fetch tasks
 import Lane from "../Lane/Lane";
 import { LaneModel } from "../../models/LaneModel";
-
-// function handleOnDragStart(event: React.DragEvent, id: number) {
-//   console.log("drag event started", { id });
-//   event.dataTransfer.setData("id", id.toString());
-// }
-
-// function handleOnDragOver(event: React.DragEvent) {
-//   event.preventDefault();
-// }
+import { TaskModel } from "../../models/TaskModel"; // Suppose you have a model for tasks
 
 export default function Board() {
-  // function handleOnDrop(event: React.DragEvent, laneId: number) {
-  //   const id = event.dataTransfer.getData("id");
-  //   const task = Tasks.find((task) => task.id === Number(id));
+  const [Tasks, setTasks] = useState<TaskModel[]>([]);
+  const { data: lanes, status: lanesStatus } = useBoards();
+  const { data: tasks, status: tasksStatus } = useCards();
+  const apiKey: string = import.meta.env.VITE_APP_TRELLO_API_KEY ?? "";
+  const token: string = import.meta.env.VITE_APP_TOKEN ?? "";
 
-  //   if (task) {
-  //     const newTasks = Tasks.filter((t) => t.id !== parseInt(id));
-  //     setTasks(newTasks.concat({ ...task, laneId: laneId }));
-  //   }
-  // }
+  useEffect(() => {
+    if (tasksStatus === "success") {
+      setTasks(tasks);
+    }
+  }, [tasksStatus, tasks]);
 
-  const { data, status } = useBoards();
+  function handleOnDragStart(event: React.DragEvent, id: number) {
+    console.log("dragging", id);
+    event.dataTransfer.setData("id", id.toString());
+  }
 
-  if (status === "loading") {
+  function handleOnDragOver(event: React.DragEvent) {
+    console.log("dragging over");
+    event.preventDefault();
+  }
+
+  function handleOnDrop(event: React.DragEvent, laneId: string) {
+    console.log("dropping on the lane n°", laneId);
+    const id = event.dataTransfer.getData("id");
+    const task = Tasks.find((task) => task.id.toString() === id);
+    const url = `https://api.trello.com/1/cards/${id}?key=${apiKey}&token=${token}`;
+
+    console.log("About to fetch");
+    fetch(url, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        idList: laneId,
+      }),
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Network response was not ok");
+        }
+        return response.json(); // This returns a promise
+      })
+      .then((data) => {
+        if (task) {
+          console.log("Task found", task);
+          const newTasks = Tasks.map((t) =>
+            t.id === task.id ? { ...t, idList: laneId } : t
+          );
+          setTasks(newTasks);
+        }
+        console.log("Success:", data);
+      })
+      .catch((error) => {
+        console.error("Error:", error);
+      });
+  }
+
+  if (lanesStatus === "loading" || tasksStatus === "loading") {
     return <div>Loading...</div>;
   }
-  if (status === "error") {
+  if (lanesStatus === "error" || tasksStatus === "error") {
     return <div>Error fetching</div>;
   }
   return (
     <div className="Board">
-      {data &&
-        data.map(
-          (board: LaneModel, i: number) => (
-            console.log("Board", board.id),
-            (<Lane key={i} boardId={board.id} title={board.name} />) // Use the Lane component as a value
-          )
-        )}
+      {lanes &&
+        lanes.map((lane: LaneModel, i: number) => (
+          <Lane
+            key={i}
+            boardId={lane.id}
+            title={lane.name}
+            tasks={Tasks.filter((task) => task.idList === lane.id)}
+            handleOnDragStart={handleOnDragStart}
+            handleOnDragOver={handleOnDragOver}
+            handleOnDrop={handleOnDrop}
+          />
+        ))}
     </div>
   );
 }

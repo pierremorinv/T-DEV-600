@@ -13,7 +13,7 @@ import {
 } from "@material-tailwind/react";
 import "./Task.css";
 import { TaskModel } from "../../models/TaskModel";
-import { useEffect } from "react";
+// import { useEffect } from "react";
 
 const apiKey: string = import.meta.env.VITE_APP_TRELLO_API_KEY ?? "";
 const token: string = import.meta.env.VITE_APP_TOKEN ?? "";
@@ -22,9 +22,9 @@ export default function Task({
   id,
   name,
   idList,
-}: // body,
-  // handleOnDragStart,
-  TaskModel) {
+  handleOnDragStart,
+  handleOnDragOver,
+}: TaskModel) {
   const [size, setSize] = React.useState(null);
   const [data, setData] = useState<TaskModel | null>(null);
   const handleOpen = (value: any) => setSize(value);
@@ -83,8 +83,9 @@ export default function Task({
   return (
     <div
       className="Task"
-    // draggable
-    // onDragStart={(event) => handleOnDragStart(event, id)}
+      draggable
+      onDragStart={(event) => handleOnDragStart(event, id)}
+      onDragOver={handleOnDragOver}
     >
       <Card
         className="mt-3 w-70 grid gap-y-0 grid-row-2 p-0 opacity-100"

@@ -2,7 +2,9 @@ export interface TaskModel {
   id: number;
   name: string;
   idList: string;
+
   desc: string;
-  //   body: string;
-  //   handleOnDragStart: (event: React.DragEvent, id: number) => void;
+  handleOnDragStart: (event: React.DragEvent, id: number) => void;
+  handleOnDragOver: (event: React.DragEvent) => void;
+  handleOnDrop: (event: React.DragEvent, laneId: number) => void;
 }
