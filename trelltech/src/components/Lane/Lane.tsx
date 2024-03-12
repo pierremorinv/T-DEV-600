@@ -93,7 +93,7 @@ export default function Lane({ title, boardId }: LaneProps) {
             .map((card: TaskModel) => {
               console.log(boardId);
               return (
-                <Task id={card.id} name={card.name} idList={card.idList} />
+                <Task id={card.id} name={card.name} idList={card.idList} desc={card.desc} />
               );
             })
         ) : (
