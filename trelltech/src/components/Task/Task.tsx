@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Card,
   CardBody,
@@ -54,7 +54,6 @@ export default function Task({
       throw error;
     }
   };
-
   const putData = async (description: string) => {
     try {
       const res = await fetch(
@@ -65,7 +64,7 @@ export default function Task({
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            desc: description
+            desc: description,
           }),
         }
       );
@@ -78,7 +77,7 @@ export default function Task({
       console.error(error);
       throw error;
     }
-  }
+  };
 
   return (
     <div
@@ -132,7 +131,12 @@ export default function Task({
               >
                 {data ? (
                   <div className="grid grid-rows-2 grid-cols-2 gap-4">
-                    <Typography variant="h5" color="gray" className="mb-2" placeholder={undefined}>
+                    <Typography
+                      variant="h5"
+                      color="gray"
+                      className="mb-2"
+                      placeholder={undefined}
+                    >
                       Description
                     </Typography>
                     <p className="row-start-2 row-span-2">{data.desc}</p>
@@ -140,17 +144,30 @@ export default function Task({
                       <Button
                         onClick={handleOpend}
                         placeholder={undefined}
-                        className=" rounded-full h-10 hover:bg-gray2 text-gray items-center borde:none hover:border-gray2 flex gap-2 focus:outline-none">
+                        className=" rounded-full h-10 hover:bg-gray2 text-gray items-center borde:none hover:border-gray2 flex gap-2 focus:outline-none"
+                      >
                         change
                       </Button>
                       <Dialog
                         size="lg"
                         open={open}
                         handler={handleOpend}
-                        className="bg-transparent shadow-none" placeholder={undefined}                      >
-                        <Card className="mx-auto w-full max-w-[24rem] text-gray" placeholder={undefined}>
-                          <CardBody className="flex flex-col gap-4" placeholder={undefined}>
-                            <Typography variant="h4" color="blue-gray" placeholder={undefined}>
+                        className="bg-transparent shadow-none"
+                        placeholder={undefined}
+                      >
+                        <Card
+                          className="mx-auto w-full max-w-[24rem] text-gray"
+                          placeholder={undefined}
+                        >
+                          <CardBody
+                            className="flex flex-col gap-4"
+                            placeholder={undefined}
+                          >
+                            <Typography
+                              variant="h4"
+                              color="blue-gray"
+                              placeholder={undefined}
+                            >
                               Edit description
                             </Typography>
                             <div>
@@ -171,7 +188,10 @@ export default function Task({
                                   putData(inputValue);
                                   // Faites ce que vous voulez avec la valeur de l'input ici, par exemple :
                                   // Envoyer la valeur modifiée au serveur, mettre à jour l'état local, etc.
-                                  console.log("Valeur de l'input validée :", inputValue);
+                                  console.log(
+                                    "Valeur de l'input validée :",
+                                    inputValue
+                                  );
                                   handleOpend(); // Fermer le dialogue après validation
                                 }}
                                 placeholder={undefined}
@@ -203,6 +223,6 @@ export default function Task({
           </Dialog>
         </CardFooter>
       </Card>
-    </div >
+    </div>
   );
 }
