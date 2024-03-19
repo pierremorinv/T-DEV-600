@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
 import useTable from "../../Services/FetchTables";
 import { BoardModel } from "../../models/BoardModel";
+import "./Menu.css";
 
 export default function Menu() {
   const { data: tables } = useTable();
   console.log(tables);
 
-  // Ajoutez cette ligne
   tables &&
     tables.forEach((table: BoardModel) =>
       console.log("Rendering link with shortLink:", table.shortLink)
