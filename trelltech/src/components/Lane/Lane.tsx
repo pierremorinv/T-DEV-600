@@ -3,6 +3,8 @@ import useCards from "../../Services/FetchCards";
 import Task from "../Task/Task";
 import { TaskModel } from "../../models/TaskModel";
 import { Card } from "@material-tailwind/react";
+import { useState } from "react";
+
 
 interface LaneProps {
   id: string;
@@ -16,6 +18,9 @@ interface LaneProps {
   handleOnDrop: (event: React.DragEvent, laneId: string) => void;
 }
 
+const apiKey: string = import.meta.env.VITE_APP_TRELLO_API_KEY ?? "";
+const token: string = import.meta.env.VITE_APP_TOKEN ?? ""
+
 export default function Lane({
   title,
   boardId,
@@ -24,7 +29,8 @@ export default function Lane({
   handleOnDrop,
   handleOnDragStart,
 }: LaneProps) {
-  const { data, status } = useCards(boardId);
+  const { data, status, refetch } = useCards(boardId);
+  const [taskInputValue, settaskInputValue] = useState<string>("");
 
   if (status === "loading") {
     return <div>Loading...</div>;
@@ -32,6 +38,31 @@ export default function Lane({
   if (status === "error") {
     return <div>Error fetching data</div>;
   }
+  const postTask = async (taskInputValue: string) => {
+    try {
+      const res = await fetch(
+        `https://api.trello.com/1/cards?name=${taskInputValue}&idList=${boardId}&key=${apiKey}&token=${token}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            name: taskInputValue
+          }),
+        }
+      );
+      if (!res.ok) {
+        throw new Error("Network response was not ok");
+      }
+      refetch();
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
+  }
+
+
   return (
     <div
       className="Lane"
@@ -43,6 +74,19 @@ export default function Lane({
         placeholder={undefined}
       >
         <h2>{title}</h2>
+        <input
+          type="text"
+          className="border border-gray2 rounded-md px-4 py-2 w-full bg-white mt-2 text-gray focus:outline-none focus:ring-2 focus:ring-gray2 focus:border-transparent"
+          placeholder="Add a task..."
+          value={taskInputValue}
+          onChange={(e) => settaskInputValue(e.target.value)}
+          onKeyPress={(e) => {
+            if (e.key === 'Enter') {
+              postTask(taskInputValue);
+              settaskInputValue('');
+            }
+          }}
+        />
         {data ? (
           (console.log("data :" + data.length),
           data
@@ -53,7 +97,7 @@ export default function Lane({
                 console.log(
                   card.idList + " " + boardId + " " + card.idList === boardId
                 ),
-                (
+               (
                   <Task
                     key={i}
                     id={card.id}
@@ -66,6 +110,7 @@ export default function Lane({
                       handleOnDrop(event, laneId.toString())
                     }
                   />
+
                 )
               );
             }))
