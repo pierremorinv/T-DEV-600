@@ -1,0 +1,10 @@
+.Lane {
+  margin-top: 20px;
+  padding: 7px;
+}
+
+.Lane h2 {
+  text-align: center;
+  border-bottom: 1px solid grey;
+  padding-bottom: 5px;
+}
