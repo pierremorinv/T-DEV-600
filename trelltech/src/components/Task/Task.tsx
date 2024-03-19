@@ -19,17 +19,17 @@ import "./Task.css";
 import { TaskModel } from "../../models/TaskModel";
 import Comments from "../Comments/Comment";
 
-
 const apiKey: string = import.meta.env.VITE_APP_TRELLO_API_KEY ?? "";
 const token: string = import.meta.env.VITE_APP_TOKEN ?? "";
 
 export default function Task({
   id,
   name,
+  idList,
   handleOnDragStart,
   handleOnDragOver,
 }: TaskModel) {
-  const { refetch } = useCards();
+  const { refetch } = useCards(idList);
   const [size, setSize] = React.useState(null);
   const [data, setData] = useState<TaskModel | null>(null);
   const handleOpen = (value: any) => setSize(value);
@@ -80,21 +80,22 @@ export default function Task({
   };
 
   const deleteTask = (id: string) => {
-    fetch(`https://api.trello.com/1/cards/${id}?&key=${apiKey}&token=${token}`, {
-      method: 'DELETE',
-    })
-      .then(response => {
+    fetch(
+      `https://api.trello.com/1/cards/${id}?&key=${apiKey}&token=${token}`,
+      {
+        method: "DELETE",
+      }
+    )
+      .then((response) => {
         if (!response.ok) {
-          throw new Error('Erreur lors de la suppression de la task');
+          throw new Error("Erreur lors de la suppression de la task");
         }
         refetch();
       })
-      .catch(error => {
+      .catch((error) => {
         console.error(error);
       });
-
-  }
-
+  };
 
   return (
     <div
@@ -106,8 +107,12 @@ export default function Task({
       <Card
         className="mt-3 w-70 grid gap-y-0 grid-row-2 p-0 opacity-100 hover:border-2 hover:border-bleu border-2"
         placeholder={undefined}
-      ><div className="flex flex-row-reverse pr-1 pt-1">
-          <VscChromeClose className="cursor-pointer mr-2 text-bleu hover:bg-gray2 hover:rounded-md" onClick={() => deleteTask(String(id))} />
+      >
+        <div className="flex flex-row-reverse pr-1 pt-1">
+          <VscChromeClose
+            className="cursor-pointer mr-2 text-bleu hover:bg-gray2 hover:rounded-md"
+            onClick={() => deleteTask(String(id))}
+          />
         </div>
         <CardBody placeholder={undefined}>
           <Typography
@@ -151,29 +156,45 @@ export default function Task({
                 {data ? (
                   <div>
                     <div className="grid grid-rows-3 grid-cols-2 gap-2 pb-2">
-                      <Typography variant="h5" color="gray" className="mb-2 flex gap-3" placeholder={undefined}>
+                      <Typography
+                        variant="h5"
+                        color="gray"
+                        className="mb-2 flex gap-3"
+                        placeholder={undefined}
+                      >
                         <VscQuote /> Description
                       </Typography>
                       <div className="row-start-2 col-start-1 col-span-3 overflow-auto">
-                        <p>
-                          {data.desc}
-                        </p>
+                        <p>{data.desc}</p>
                       </div>
                       <div className="grid justify-items-end row-start-2 row-span-2">
                         <Button
                           onClick={handleOpend}
                           placeholder={undefined}
-                          className=" rounded-full h-10 hover:bg-gray2 text-gray items-center borde:none hover:border-gray2 flex gap-2 focus:outline-none">
+                          className=" rounded-full h-10 hover:bg-gray2 text-gray items-center borde:none hover:border-gray2 flex gap-2 focus:outline-none"
+                        >
                           change
                         </Button>
                         <Dialog
                           size="lg"
                           open={open}
                           handler={handleOpend}
-                          className="bg-transparent shadow-none" placeholder={undefined}                      >
-                          <Card className="mx-auto w-full max-w-[24rem] text-gray" placeholder={undefined}>
-                            <CardBody className="flex flex-col gap-4" placeholder={undefined}>
-                              <Typography variant="h4" color="blue-gray" placeholder={undefined}>
+                          className="bg-transparent shadow-none"
+                          placeholder={undefined}
+                        >
+                          <Card
+                            className="mx-auto w-full max-w-[24rem] text-gray"
+                            placeholder={undefined}
+                          >
+                            <CardBody
+                              className="flex flex-col gap-4"
+                              placeholder={undefined}
+                            >
+                              <Typography
+                                variant="h4"
+                                color="blue-gray"
+                                placeholder={undefined}
+                              >
                                 Edit description
                               </Typography>
                               <div>
@@ -181,7 +202,9 @@ export default function Task({
                                   type="text"
                                   className="border border-gray-300 rounded-md px-4 py-2 w-full bg-white"
                                   value={inputValue}
-                                  onChange={(e) => setInputValue(e.target.value)}
+                                  onChange={(e) =>
+                                    setInputValue(e.target.value)
+                                  }
                                 />
                               </div>
                             </CardBody>
@@ -192,7 +215,10 @@ export default function Task({
                                   className=" rounded-full h-10 hover:bg-gray2 text-gray items-center borde:none hover:border-gray2 flex gap-2 focus:outline-none"
                                   onClick={() => {
                                     putData(inputValue);
-                                    console.log("Valeur de l'input validée :", inputValue);
+                                    console.log(
+                                      "Valeur de l'input validée :",
+                                      inputValue
+                                    );
                                     handleOpend();
                                   }}
                                   placeholder={undefined}
@@ -205,7 +231,12 @@ export default function Task({
                         </Dialog>
                         <></>
                       </div>
-                      <Typography variant="h5" color="gray" className="mt-4 flex row-start-3 gap-3 col-start-1 col-span-1" placeholder={undefined}>
+                      <Typography
+                        variant="h5"
+                        color="gray"
+                        className="mt-4 flex row-start-3 gap-3 col-start-1 col-span-1"
+                        placeholder={undefined}
+                      >
                         <VscListFlat /> Comments
                       </Typography>
                     </div>

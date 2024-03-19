@@ -5,7 +5,6 @@ import { TaskModel } from "../../models/TaskModel";
 import { Card } from "@material-tailwind/react";
 import { useState } from "react";
 
-
 interface LaneProps {
   id: string;
   key: number;
@@ -19,7 +18,7 @@ interface LaneProps {
 }
 
 const apiKey: string = import.meta.env.VITE_APP_TRELLO_API_KEY ?? "";
-const token: string = import.meta.env.VITE_APP_TOKEN ?? ""
+const token: string = import.meta.env.VITE_APP_TOKEN ?? "";
 
 export default function Lane({
   title,
@@ -41,27 +40,27 @@ export default function Lane({
   const postTask = async (taskInputValue: string) => {
     try {
       const res = await fetch(
-        `https://api.trello.com/1/cards?name=${taskInputValue}&idList=${boardId}&key=${apiKey}&token=${token}`,
+        `https://api.trello.com/1/cards?name=${taskInputValue}&idList=${LaneId}&key=${apiKey}&token=${token}`,
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            name: taskInputValue
+            name: taskInputValue,
           }),
         }
       );
       if (!res.ok) {
         throw new Error("Network response was not ok");
       }
+      console.log("boardId: ", taskInputValue);
       refetch();
     } catch (error) {
       console.error(error);
       throw error;
     }
-  }
-
+  };
 
   return (
     <div
@@ -78,12 +77,12 @@ export default function Lane({
           type="text"
           className="border border-gray2 rounded-md px-4 py-2 w-full bg-white mt-2 text-gray focus:outline-none focus:ring-2 focus:ring-gray2 focus:border-transparent"
           placeholder="Add a task..."
-          value={taskInputValue}
+          // value={taskInputValue}
           onChange={(e) => settaskInputValue(e.target.value)}
           onKeyPress={(e) => {
-            if (e.key === 'Enter') {
+            if (e.key === "Enter") {
               postTask(taskInputValue);
-              settaskInputValue('');
+              settaskInputValue("");
             }
           }}
         />
@@ -97,12 +96,12 @@ export default function Lane({
                 console.log(
                   card.idList + " " + boardId + " " + card.idList === boardId
                 ),
-               (
+                (
                   <Task
                     key={i}
                     id={card.id}
                     name={card.name}
-                    idList={boardId} // Passez boardId (qui est shortLink) ici
+                    idList={boardId}
                     desc={card.desc}
                     handleOnDragStart={handleOnDragStart}
                     handleOnDragOver={handleOnDragOver}
@@ -110,7 +109,6 @@ export default function Lane({
                       handleOnDrop(event, laneId.toString())
                     }
                   />
-
                 )
               );
             }))
