@@ -13,7 +13,6 @@ const FetchList = async () => {
             throw new Error("Network response was not ok");
         }
         const data = await res.json();
-        console.log(data);
         return data;
     } catch (error) {
         console.error(error);
@@ -24,3 +23,4 @@ const FetchList = async () => {
 export default function useCards() {
     return useQuery("card", FetchList);
 }
+
