@@ -7,9 +7,11 @@ import { useState } from "react";
 
 
 interface LaneProps {
+  id: string;
   key: number;
   title: string;
   boardId: string;
+  LaneId: string;
   tasks: TaskModel[];
   handleOnDragStart: (event: React.DragEvent, id: number) => void;
   handleOnDragOver: (event: React.DragEvent) => void;
@@ -22,11 +24,12 @@ const token: string = import.meta.env.VITE_APP_TOKEN ?? ""
 export default function Lane({
   title,
   boardId,
+  LaneId,
   handleOnDragOver,
   handleOnDrop,
   handleOnDragStart,
 }: LaneProps) {
-  const { data, status, refetch } = useCards();
+  const { data, status, refetch } = useCards(boardId);
   const [taskInputValue, settaskInputValue] = useState<string>("");
 
   if (status === "loading") {
@@ -64,7 +67,7 @@ export default function Lane({
     <div
       className="Lane"
       onDragOver={handleOnDragOver}
-      onDrop={(event) => handleOnDrop(event, boardId)}
+      onDrop={(event) => handleOnDrop(event, LaneId)}
     >
       <Card
         className="p-4 grid gap-y-0 bg-gray text-gray2"
@@ -84,20 +87,22 @@ export default function Lane({
             }
           }}
         />
-        {
-          data ? (
-            data
-              .filter((card: TaskModel) => {
-                return card.idList === boardId;
-              })
-              .map((card: TaskModel, i: number) => {
-                return (
+        {data ? (
+          (console.log("data :" + data.length),
+          data
+            .filter((card: TaskModel) => card.idList === LaneId)
 
+            .map((card: TaskModel, i: number) => {
+              return (
+                console.log(
+                  card.idList + " " + boardId + " " + card.idList === boardId
+                ),
+               (
                   <Task
                     key={i}
                     id={card.id}
                     name={card.name}
-                    idList={card.idList}
+                    idList={boardId} // Passez boardId (qui est shortLink) ici
                     desc={card.desc}
                     handleOnDragStart={handleOnDragStart}
                     handleOnDragOver={handleOnDragOver}
@@ -105,12 +110,13 @@ export default function Lane({
                       handleOnDrop(event, laneId.toString())
                     }
                   />
-                );
-              })
-          ) : (
-            <div>Loading... ",</div>
-          )
-        }
+
+                )
+              );
+            }))
+        ) : (
+          <div>Loading... ",</div>
+        )}
       </Card>
     </div>
   );

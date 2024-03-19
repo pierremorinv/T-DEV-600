@@ -1,14 +1,16 @@
 import { useQuery } from "react-query";
 
-const FetchCards = async () => {
+const FetchCards = async (BoardId: string) => {
   const apiKey: string = import.meta.env.VITE_APP_TRELLO_API_KEY ?? "";
-  const id: string = import.meta.env.VITE_APP_TRELLO_ID ?? "";
+  // const id: string = import.meta.env.VITE_APP_TRELLO_ID ?? "";
   const token: string = import.meta.env.VITE_APP_TOKEN ?? "";
+
   try {
     const res = await fetch(
-      `https://api.trello.com/1/boards/${id}/cards?key=${apiKey}&token=${token}`
+      `https://api.trello.com/1/boards/${BoardId}/cards?key=${apiKey}&token=${token}`
     );
     if (!res.ok) {
+      console.log(BoardId);
       throw new Error("Network response was not ok");
     }
     const data = await res.json();
@@ -20,6 +22,6 @@ const FetchCards = async () => {
   }
 };
 
-export default function useCards() {
-  return useQuery("cards", FetchCards);
+export default function useCards(BoardId: string) {
+  return useQuery(["cards", BoardId], () => FetchCards(BoardId));
 }

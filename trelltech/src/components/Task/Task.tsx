@@ -19,6 +19,7 @@ import "./Task.css";
 import { TaskModel } from "../../models/TaskModel";
 import Comments from "../Comments/Comment";
 
+
 const apiKey: string = import.meta.env.VITE_APP_TRELLO_API_KEY ?? "";
 const token: string = import.meta.env.VITE_APP_TOKEN ?? "";
 
@@ -53,7 +54,6 @@ export default function Task({
       throw error;
     }
   };
-
   const putData = async (description: string) => {
     try {
       const res = await fetch(
@@ -64,7 +64,7 @@ export default function Task({
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            desc: description
+            desc: description,
           }),
         }
       );
@@ -77,7 +77,7 @@ export default function Task({
       console.error(error);
       throw error;
     }
-  }
+  };
 
   const deleteTask = (id: string) => {
     fetch(`https://api.trello.com/1/cards/${id}?&key=${apiKey}&token=${token}`, {
@@ -231,6 +231,6 @@ export default function Task({
           </Dialog>
         </CardFooter>
       </Card>
-    </div >
+    </div>
   );
 }

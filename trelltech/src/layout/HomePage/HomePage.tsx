@@ -1,11 +1,16 @@
+import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import Menu from "../Menu/Menu";
 import Board from "../../components/Board/Board";
-import Header from "../Header/Header";
 
 export default function HomePage() {
   return (
-    <div>
-      <Header />
-      <Board />
-    </div>
+    <Router>
+      <div>
+        <Menu />
+        <Routes>
+          <Route path="/board/:shortLink" element={<Board />} />
+        </Routes>
+      </div>
+    </Router>
   );
 }
