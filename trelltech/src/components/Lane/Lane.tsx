@@ -26,7 +26,7 @@ export default function Lane({
   handleOnDrop,
   handleOnDragStart,
 }: LaneProps) {
-  const { data, status } = useCards();
+  const { data, status, refetch } = useCards();
   const [taskInputValue, settaskInputValue] = useState<string>("");
 
   if (status === "loading") {
@@ -52,7 +52,7 @@ export default function Lane({
       if (!res.ok) {
         throw new Error("Network response was not ok");
       }
-      window.location.reload();
+      refetch();
     } catch (error) {
       console.error(error);
       throw error;
@@ -73,7 +73,7 @@ export default function Lane({
         <h2>{title}</h2>
         <input
           type="text"
-          className="border border-gray2 rounded-md px-4 py-2 w-full bg-white mt-2"
+          className="border border-gray2 rounded-md px-4 py-2 w-full bg-white mt-2 text-gray focus:outline-none focus:ring-2 focus:ring-gray2 focus:border-transparent"
           placeholder="Add a task..."
           value={taskInputValue}
           onChange={(e) => settaskInputValue(e.target.value)}

@@ -1,7 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useState } from "react";
-import { VscListFlat } from "react-icons/vsc";
+import { VscChromeClose, VscListFlat } from "react-icons/vsc";
 import { VscQuote } from "react-icons/vsc";
+import useCards from "../../Services/FetchCards";
 
 import {
   Card,
@@ -24,10 +25,10 @@ const token: string = import.meta.env.VITE_APP_TOKEN ?? "";
 export default function Task({
   id,
   name,
-  // idList,
   handleOnDragStart,
   handleOnDragOver,
 }: TaskModel) {
+  const { refetch } = useCards();
   const [size, setSize] = React.useState(null);
   const [data, setData] = useState<TaskModel | null>(null);
   const handleOpen = (value: any) => setSize(value);
@@ -44,7 +45,6 @@ export default function Task({
         throw new Error("Network response was not ok");
       }
       const data = await res.json();
-      console.log(data);
       setData(data);
       setInputValue(data.desc);
       return data;
@@ -79,6 +79,23 @@ export default function Task({
     }
   }
 
+  const deleteTask = (id: string) => {
+    fetch(`https://api.trello.com/1/cards/${id}?&key=${apiKey}&token=${token}`, {
+      method: 'DELETE',
+    })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('Erreur lors de la suppression de la task');
+        }
+        refetch();
+      })
+      .catch(error => {
+        console.error(error);
+      });
+
+  }
+
+
   return (
     <div
       className="Task"
@@ -89,7 +106,9 @@ export default function Task({
       <Card
         className="mt-3 w-70 grid gap-y-0 grid-row-2 p-0 opacity-100 hover:border-2 hover:border-bleu border-2"
         placeholder={undefined}
-      >
+      ><div className="flex flex-row-reverse pr-1 pt-1">
+          <VscChromeClose className="cursor-pointer mr-2 text-bleu hover:bg-gray2 hover:rounded-md" onClick={() => deleteTask(String(id))} />
+        </div>
         <CardBody placeholder={undefined}>
           <Typography
             variant="h5"
