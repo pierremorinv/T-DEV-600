@@ -1,27 +1,33 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import "./Board.css";
 import useBoards from "../../Services/FetchBoard";
 import useCards from "../../Services/FetchCards"; // Suppose you have a service to fetch tasks
 import Lane from "../Lane/Lane";
 import { LaneModel } from "../../models/LaneModel";
 import { TaskModel } from "../../models/TaskModel"; // Suppose you have a model for tasks
+import { useParams } from "react-router-dom";
 
 export default function Board() {
   const [Tasks, setTasks] = useState<TaskModel[]>([]);
-  const { data: lanes, status: lanesStatus } = useBoards();
+
+  const { shortLink = "defaultShortLink" } = useParams<{ shortLink: string }>();
+  console.log("Board ID:", shortLink); // Log the board ID
+  const { data: lanes, status: lanesStatus } = useBoards(shortLink);
+  console.log("Lanes:", lanes); // Log the lanes data
   const {
     data: tasks,
     status: tasksStatus,
     refetch: refetchTasks,
-  } = useCards();
+  } = useCards(shortLink);
+  console.log("Tasks:", tasks); // Log the tasks data
   const apiKey: string = import.meta.env.VITE_APP_TRELLO_API_KEY ?? "";
   const token: string = import.meta.env.VITE_APP_TOKEN ?? "";
 
-  useEffect(() => {
-    if (tasksStatus === "success") {
-      setTasks(tasks);
-    }
-  });
+  // useEffect(() => {
+  //   if (tasksStatus === "success") {
+  //     setTasks(tasks);
+  //   }
+  // });
   const updateTask = (id: string, laneId: string) => {
     const url = `https://api.trello.com/1/cards/${id}?key=${apiKey}&token=${token}`;
     return fetch(url, {
@@ -79,18 +85,22 @@ export default function Board() {
   if (lanesStatus === "error" || tasksStatus === "error") {
     return <div>Error fetching</div>;
   }
+  const lanesArray = Array.isArray(lanes) ? lanes : [lanes];
+
   return (
     <div className="Board">
-      {lanes &&
-        lanes.map((lane: LaneModel, i: number) => (
+      {lanesArray &&
+        lanesArray.map((lane: LaneModel, i: number) => (
           <Lane
             key={i}
-            boardId={lane.id}
+            id={lane.id}
+            boardId={shortLink}
+            LaneId={lane.id} // Ajoutez cette ligne
             title={lane.name}
-            tasks={Tasks.filter((task) => task.idList === lane.id)}
+            tasks={Tasks.filter((task) => task.idList === lane.id)} // Utilisez lane.id ici
             handleOnDragStart={handleOnDragStart}
             handleOnDragOver={handleOnDragOver}
-            handleOnDrop={handleOnDrop}
+            handleOnDrop={(event) => handleOnDrop(event, lane.id)} // Utilisez lane.id ici
           />
         ))}
     </div>

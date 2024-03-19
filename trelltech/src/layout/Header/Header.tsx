@@ -2,7 +2,6 @@ import { Fragment } from "react";
 import { Disclosure, Menu, Transition } from "@headlessui/react";
 import useTable from "../../Services/FetchTables";
 import { BoardModel } from "../../models/BoardModel";
-// import HomePage from "../HomePage/HomePage";
 
 const navigation = [{ name: "Dashboard", href: "#", current: true }];
 
@@ -36,7 +35,6 @@ export default function Header() {
                       {tables.map((table: BoardModel) => (
                         <a
                           key={table.id}
-                          href={table.url} // Replace 'url' with 'href'
                           className={classNames(
                             table.current
                               ? "bg-gray2 text-gray items-center hover:text-bleu "
@@ -49,7 +47,6 @@ export default function Header() {
                         </a>
                       ))}
                     </div>
-                    {/* <HomePage /> */}
                   </div>
                 </div>
                 <div className="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">

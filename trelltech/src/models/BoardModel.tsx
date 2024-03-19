@@ -2,6 +2,7 @@ export interface BoardModel {
   id: string;
   name: string;
   url: string;
-  idBoards: string[];
+  idBoard: string;
   current: boolean;
+  shortLink: string;
 }

@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import {
   Card,
   CardBody,
@@ -13,7 +13,6 @@ import {
 } from "@material-tailwind/react";
 import "./Task.css";
 import { TaskModel } from "../../models/TaskModel";
-// import { useEffect } from "react";
 
 const apiKey: string = import.meta.env.VITE_APP_TRELLO_API_KEY ?? "";
 const token: string = import.meta.env.VITE_APP_TOKEN ?? "";
@@ -21,7 +20,6 @@ const token: string = import.meta.env.VITE_APP_TOKEN ?? "";
 export default function Task({
   id,
   name,
-  idList,
   handleOnDragStart,
   handleOnDragOver,
 }: TaskModel) {
@@ -31,10 +29,6 @@ export default function Task({
   const [open, setOpen] = React.useState(false);
   const handleOpend = () => setOpen((cur) => !cur);
   const [inputValue, setInputValue] = useState<string>(""); // Valeur initiale vide
-
-  useEffect(() => {
-    console.log("Task", id, name, idList);
-  }, []);
 
   const getData = async () => {
     try {

@@ -1,12 +1,11 @@
 import { useQuery } from "react-query";
 
-const getBoards = async () => {
+const getBoards = async (shortLink: string) => {
   const apiKey: string = import.meta.env.VITE_APP_TRELLO_API_KEY ?? "";
-  const id: string = import.meta.env.VITE_APP_TRELLO_ID ?? "";
   const token: string = import.meta.env.VITE_APP_TOKEN ?? "";
   try {
     const res = await fetch(
-      `https://api.trello.com/1/boards/${id}/lists?key=${apiKey}&token=${token}`
+      `https://api.trello.com/1/boards/${shortLink}/lists?key=${apiKey}&token=${token}`
     );
     if (!res.ok) {
       throw new Error("Network response was not ok");
@@ -20,6 +19,6 @@ const getBoards = async () => {
   }
 };
 
-export default function useBoards() {
-  return useQuery("boards", getBoards);
+export default function useBoards(shortLink: string) {
+  return useQuery(["Lanes", shortLink], () => getBoards(shortLink));
 }
