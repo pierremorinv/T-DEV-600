@@ -1,4 +1,5 @@
 import "./App.css";
+import Header from "./layout/Header/Header";
 
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import Board from "./components/Board/Board";
@@ -8,6 +9,7 @@ function App() {
   return (
     <div className="App">
       <Router>
+        <Header />
         <div>
           <Routes>
             <Route path="/board/:shortLink" element={<Board />} />

@@ -8,7 +8,6 @@ import { LaneModel } from "../../models/LaneModel";
 import { TaskModel } from "../../models/TaskModel"; // Suppose you have a model for tasks
 import { useParams } from "react-router-dom";
 import { Card, CardBody, Typography } from "@material-tailwind/react";
-import Header from "../../layout/Header/Header";
 
 export default function Board() {
   const [Tasks, setTasks] = useState<TaskModel[]>([]);
@@ -119,7 +118,6 @@ export default function Board() {
 
   return (
     <div>
-      <Header />
       <div className="Board">
         {lanesArray &&
           lanesArray.map((lane: LaneModel, i: number) => (

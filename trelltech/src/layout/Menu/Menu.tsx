@@ -41,18 +41,17 @@ export default function Menu() {
     );
 
   return (
-    <div className="bg-gray-800">
-      <header>
-        <h1>TrellTeck </h1>
-      </header>
-
+    <div className="bg-gray-800 text-white min-h-screen">
       <div className="flex items-center px-4 py-3">
-        <div className="menu-list-boards">
-          <h2> Vos WorksSpaces</h2>
+        <div className="menu-list-boards w-1/2">
+          <h2 className="text-xl font-semibold mb-4">Vos WorksSpaces</h2>
           {workspaces &&
             workspaces.map((workspace: WorkSpaceModel) => (
-              <div key={workspace.id}>
-                <Link to={`/workspace/${workspace.id}`}>
+              <div key={workspace.id} className="mb-2">
+                <Link
+                  to={`/workspace/${workspace.id}`}
+                  className="text-blue-300 hover:underline"
+                >
                   {workspace.displayName}{" "}
                 </Link>
                 <button
@@ -60,21 +59,28 @@ export default function Menu() {
                     console.log("Delete workspace:", workspace.id);
                     handleDeleteWorkSpace(workspace.id);
                   }}
+                  className="ml-2 bg-red-500 text-white px-2 py-1 rounded hover:bg-red-700"
                 >
                   X
                 </button>
               </div>
             ))}
         </div>
-        <div>
-          <h2>Créer un workSpace</h2>
+        <div className="w-1/2 ml-4">
+          <h2 className="text-xl font-semibold mb-4">Créer un workSpace</h2>
           <input
             type="text"
             placeholder="Nom du WorkSpace"
             value={workspaceName}
             onChange={(e) => setWorkspaceName(e.target.value)}
+            className="p-2 border border-gray-300 rounded mb-2 w-full"
           />
-          <button onClick={handleCreateWorkSpace}>Créer</button>
+          <button
+            onClick={handleCreateWorkSpace}
+            className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-700"
+          >
+            Créer
+          </button>
         </div>
       </div>
     </div>

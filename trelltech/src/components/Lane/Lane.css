@@ -1,6 +1,7 @@
 .Lane {
   margin-top: 20px;
-  padding: 7px;
+  margin: 20px;
+  min-width: 17%;
 }
 
 .Lane h2 {
