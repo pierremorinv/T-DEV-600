@@ -1,5 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useState } from "react";
+import { VscChromeClose, VscListFlat } from "react-icons/vsc";
+import { VscQuote } from "react-icons/vsc";
+import useCards from "../../Services/FetchCards";
+
 import {
   Card,
   CardBody,
@@ -13,6 +17,7 @@ import {
 } from "@material-tailwind/react";
 import "./Task.css";
 import { TaskModel } from "../../models/TaskModel";
+import Comments from "../Comments/Comment";
 
 const apiKey: string = import.meta.env.VITE_APP_TRELLO_API_KEY ?? "";
 const token: string = import.meta.env.VITE_APP_TOKEN ?? "";
@@ -20,9 +25,11 @@ const token: string = import.meta.env.VITE_APP_TOKEN ?? "";
 export default function Task({
   id,
   name,
+  idList,
   handleOnDragStart,
   handleOnDragOver,
 }: TaskModel) {
+  const { refetch } = useCards(idList);
   const [size, setSize] = React.useState(null);
   const [data, setData] = useState<TaskModel | null>(null);
   const handleOpen = (value: any) => setSize(value);
@@ -39,7 +46,6 @@ export default function Task({
         throw new Error("Network response was not ok");
       }
       const data = await res.json();
-      console.log(data);
       setData(data);
       setInputValue(data.desc);
       return data;
@@ -73,6 +79,24 @@ export default function Task({
     }
   };
 
+  const deleteTask = (id: string) => {
+    fetch(
+      `https://api.trello.com/1/cards/${id}?&key=${apiKey}&token=${token}`,
+      {
+        method: "DELETE",
+      }
+    )
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Erreur lors de la suppression de la task");
+        }
+        refetch();
+      })
+      .catch((error) => {
+        console.error(error);
+      });
+  };
+
   return (
     <div
       className="Task"
@@ -81,9 +105,15 @@ export default function Task({
       onDragOver={handleOnDragOver}
     >
       <Card
-        className="mt-3 w-70 grid gap-y-0 grid-row-2 p-0 opacity-100"
+        className="mt-3 w-70 grid gap-y-0 grid-row-2 p-0 opacity-100 hover:border-2 hover:border-bleu border-2"
         placeholder={undefined}
       >
+        <div className="flex flex-row-reverse pr-1 pt-1">
+          <VscChromeClose
+            className="cursor-pointer mr-2 text-bleu hover:bg-gray2 hover:rounded-md"
+            onClick={() => deleteTask(String(id))}
+          />
+        </div>
         <CardBody placeholder={undefined}>
           <Typography
             variant="h5"
@@ -124,79 +154,90 @@ export default function Task({
                 placeholder={undefined}
               >
                 {data ? (
-                  <div className="grid grid-rows-2 grid-cols-2 gap-4">
-                    <Typography
-                      variant="h5"
-                      color="gray"
-                      className="mb-2"
-                      placeholder={undefined}
-                    >
-                      Description
-                    </Typography>
-                    <p className="row-start-2 row-span-2">{data.desc}</p>
-                    <div className="grid justify-items-end row-start-2 row-span-2">
-                      <Button
-                        onClick={handleOpend}
-                        placeholder={undefined}
-                        className=" rounded-full h-10 hover:bg-gray2 text-gray items-center borde:none hover:border-gray2 flex gap-2 focus:outline-none"
-                      >
-                        change
-                      </Button>
-                      <Dialog
-                        size="lg"
-                        open={open}
-                        handler={handleOpend}
-                        className="bg-transparent shadow-none"
+                  <div>
+                    <div className="grid grid-rows-3 grid-cols-2 gap-2 pb-2">
+                      <Typography
+                        variant="h5"
+                        color="gray"
+                        className="mb-2 flex gap-3"
                         placeholder={undefined}
                       >
-                        <Card
-                          className="mx-auto w-full max-w-[24rem] text-gray"
+                        <VscQuote /> Description
+                      </Typography>
+                      <div className="row-start-2 col-start-1 col-span-3 overflow-auto">
+                        <p>{data.desc}</p>
+                      </div>
+                      <div className="grid justify-items-end row-start-2 row-span-2">
+                        <Button
+                          onClick={handleOpend}
+                          placeholder={undefined}
+                          className=" rounded-full h-10 hover:bg-gray2 text-gray items-center borde:none hover:border-gray2 flex gap-2 focus:outline-none"
+                        >
+                          change
+                        </Button>
+                        <Dialog
+                          size="lg"
+                          open={open}
+                          handler={handleOpend}
+                          className="bg-transparent shadow-none"
                           placeholder={undefined}
                         >
-                          <CardBody
-                            className="flex flex-col gap-4"
+                          <Card
+                            className="mx-auto w-full max-w-[24rem] text-gray"
                             placeholder={undefined}
                           >
-                            <Typography
-                              variant="h4"
-                              color="blue-gray"
+                            <CardBody
+                              className="flex flex-col gap-4"
                               placeholder={undefined}
                             >
-                              Edit description
-                            </Typography>
-                            <div>
-                              <input
-                                type="text"
-                                className="border border-gray-300 rounded-md px-4 py-2 w-full bg-white"
-                                value={inputValue}
-                                onChange={(e) => setInputValue(e.target.value)}
-                              />
-                            </div>
-                          </CardBody>
-                          <CardFooter placeholder={undefined}>
-                            <div className="grid justify-items-center">
-                              <Button
-                                variant="gradient"
-                                className=" rounded-full h-10 hover:bg-gray2 text-gray items-center borde:none hover:border-gray2 flex gap-2 focus:outline-none"
-                                onClick={() => {
-                                  putData(inputValue);
-                                  // Faites ce que vous voulez avec la valeur de l'input ici, par exemple :
-                                  // Envoyer la valeur modifiée au serveur, mettre à jour l'état local, etc.
-                                  console.log(
-                                    "Valeur de l'input validée :",
-                                    inputValue
-                                  );
-                                  handleOpend(); // Fermer le dialogue après validation
-                                }}
+                              <Typography
+                                variant="h4"
+                                color="blue-gray"
                                 placeholder={undefined}
                               >
-                                change
-                              </Button>
-                            </div>
-                          </CardFooter>
-                        </Card>
-                      </Dialog>
-                      <></>
+                                Edit description
+                              </Typography>
+                              <div>
+                                <input
+                                  type="text"
+                                  className="border border-gray-300 rounded-md px-4 py-2 w-full bg-white"
+                                  value={inputValue}
+                                  onChange={(e) =>
+                                    setInputValue(e.target.value)
+                                  }
+                                />
+                              </div>
+                            </CardBody>
+                            <CardFooter placeholder={undefined}>
+                              <div className="grid justify-items-center">
+                                <Button
+                                  variant="gradient"
+                                  className=" rounded-full h-10 hover:bg-gray2 text-gray items-center borde:none hover:border-gray2 flex gap-2 focus:outline-none"
+                                  onClick={() => {
+                                    putData(inputValue);
+                                    handleOpend();
+                                  }}
+                                  placeholder={undefined}
+                                >
+                                  change
+                                </Button>
+                              </div>
+                            </CardFooter>
+                          </Card>
+                        </Dialog>
+                        <></>
+                      </div>
+                      <Typography
+                        variant="h5"
+                        color="gray"
+                        className="mt-4 flex row-start-3 gap-3 col-start-1 col-span-1"
+                        placeholder={undefined}
+                      >
+                        <VscListFlat /> Comments
+                      </Typography>
+                    </div>
+                    <div className="">
+                      <Comments id={id} />
                     </div>
                   </div>
                 ) : (

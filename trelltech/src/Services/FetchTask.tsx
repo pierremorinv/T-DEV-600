@@ -2,7 +2,6 @@ import { useQuery } from "react-query";
 
 const FetchList = async (id: string) => {
   const apiKey: string = import.meta.env.VITE_APP_TRELLO_API_KEY ?? "";
-  // const id: string = import.meta.env.VITE_APP_TRELLO_ID ?? "";
   const token: string = import.meta.env.VITE_APP_TOKEN ?? "";
   try {
     const res = await fetch(
@@ -23,3 +22,4 @@ const FetchList = async (id: string) => {
 export default function useCards(id: string) {
   return useQuery(["card", id], () => FetchList(id));
 }
+

@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import { Disclosure, Menu, Transition } from "@headlessui/react";
 import useTable from "../../Services/FetchTables";
 import { BoardModel } from "../../models/BoardModel";
+import { Link } from "react-router-dom";
 
 const navigation = [{ name: "Dashboard", href: "#", current: true }];
 
@@ -32,20 +33,17 @@ export default function Header() {
                 <div className="flex flex-1 items-center justify-center sm:items-stretch sm:justify-start">
                   <div className="hidden sm:ml-6 sm:block">
                     <div className="flex space-x-4">
-                      {tables.map((table: BoardModel) => (
-                        <a
-                          key={table.id}
-                          className={classNames(
-                            table.current
-                              ? "bg-gray2 text-gray items-center hover:text-bleu "
-                              : "text-gray hover:text-bleu",
-                            "rounded-md px-3 py-2 text-sm font-medium"
-                          )}
-                          aria-current={table.current ? "page" : undefined}
-                        >
-                          {table.name}
-                        </a>
-                      ))}
+                      {tables &&
+                        tables.map((table: BoardModel, index: number) => (
+                          <div key={index}>
+                            <Link
+                              to={`/board/${table.shortLink}`}
+                              aria-current={table.current ? "page" : undefined}
+                            >
+                              {table.name}
+                            </Link>
+                          </div>
+                        ))}
                     </div>
                   </div>
                 </div>
@@ -128,9 +126,9 @@ export default function Header() {
                     href={item.href}
                     className={classNames(
                       item.current
-                        ? "bg-bleu text-white"
-                        : "text-white hover:bg-bleu hover:text-bleu",
-                      "block rounded-md px-3 py-2 text-base font-medium"
+                        ? "bg-gray2 text-gray items-center hover:text-bleu"
+                        : "text-gray hover:text-bleu",
+                      "rounded-md px-3 py-2 text-sm font-medium"
                     )}
                     aria-current={item.current ? "page" : undefined}
                   >

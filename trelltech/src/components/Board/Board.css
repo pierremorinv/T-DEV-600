@@ -1,9 +1,10 @@
-.Board {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  grid-gap: 20px;
-  background-color: white;
-  padding: 20px;
+body {
+  margin: 0; /* Add this line */
   height: 100vh;
+  overflow-x: auto;
+}
+.Board {
+  display: flex;
   background-image: url(../../public/catbg.jpg);
+  height: 100vh;
 }
