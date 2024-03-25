@@ -105,7 +105,7 @@ export default function Lane({
 
         <input
           type="text"
-          className="border border-gray2 rounded-md px-4 py-2 w-full bg-white mt-2 text-gray focus:outline-none focus:ring-2 focus:ring-gray2 focus:border-transparent"
+          className="hover:bg-gray2 border border-gray2 rounded-md px-4 py-2 w-full bg-white mt-2 text-gray focus:outline-none focus:ring-2 focus:ring-gray2 focus:border-transparent"
           placeholder="Add a task..."
           value={taskInputValue}
           onChange={(e) => settaskInputValue(e.target.value)}
@@ -118,25 +118,25 @@ export default function Lane({
         />
         {data ? (
           (console.log("data :" + data.length),
-          data
-            .filter((card: TaskModel) => card.idList === LaneId)
+            data
+              .filter((card: TaskModel) => card.idList === LaneId)
 
-            .map((card: TaskModel, i: number) => {
-              return (
-                <Task
-                  key={i}
-                  id={card.id}
-                  name={card.name}
-                  idList={boardId}
-                  desc={card.desc}
-                  handleOnDragStart={handleOnDragStart}
-                  handleOnDragOver={handleOnDragOver}
-                  handleOnDrop={(event, laneId) =>
-                    handleOnDrop(event, laneId.toString())
-                  }
-                />
-              );
-            }))
+              .map((card: TaskModel, i: number) => {
+                return (
+                  <Task
+                    key={i}
+                    id={card.id}
+                    name={card.name}
+                    idList={boardId}
+                    desc={card.desc}
+                    handleOnDragStart={handleOnDragStart}
+                    handleOnDragOver={handleOnDragOver}
+                    handleOnDrop={(event, laneId) =>
+                      handleOnDrop(event, laneId.toString())
+                    }
+                  />
+                );
+              }))
         ) : (
           <div>Loading... ",</div>
         )}

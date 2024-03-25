@@ -33,10 +33,22 @@ export default function Header() {
                           (workspace: WorkSpaceModel, index: number) => (
                             <div key={index}>
                               <Link
+                                style={{
+                                color: "#16697A",
+                                textDecoration: "none",
+                                padding: "0.5rem 1rem",
+                                borderRadius: "0.25rem",
+                                fontSize: "1rem",
+                                fontWeight: "500",
+                                backgroundColor: "transparent",
+                                transition: "background-color 0.3s",
+                              }}
                                 to={`/workspace/${workspace.id}`}
                                 aria-current={
                                   workspace.current ? "page" : undefined
                                 }
+                                 onMouseEnter={(e: { target: { style: { backgroundColor: string; }; }; }) => e.target.style.backgroundColor = "#EDE7E3"}
+                                 onMouseLeave={(e: { target: { style: { backgroundColor: string; }; }; }) => e.target.style.backgroundColor = "transparent"}
                               >
                                 {workspace.displayName}
                               </Link>
