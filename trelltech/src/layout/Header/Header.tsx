@@ -1,15 +1,15 @@
 import { Disclosure } from "@headlessui/react";
-import useTable from "../../Services/WorkSpaces/FetchTables";
-import { BoardModel } from "../../models/BoardModel";
+import useWorkSpaces from "../../Services/WorkSpaces/FetchWorkSpaces";
+import { WorkSpaceModel } from "../../models/WorkSpaceModel";
 import { Link } from "react-router-dom";
 import { CiMenuBurger } from "react-icons/ci";
 import { Button } from "@material-tailwind/react";
 
 export default function Header() {
-  const { data: tables, status: tablesStatus } = useTable();
+  const { data: workspaces, status: workspacesStatus } = useWorkSpaces();
 
-  if (tablesStatus === "success") {
-    console.log(tables);
+  if (workspacesStatus === "success") {
+    console.log(workspaces);
 
     return (
       <Disclosure as="nav" className="bg-white">
@@ -28,17 +28,21 @@ export default function Header() {
                 <div className="flex flex-1 items-center justify-center sm:items-stretch sm:justify-start">
                   <div className="hidden sm:ml-6 sm:block">
                     <div className="flex space-x-4">
-                      {tables &&
-                        tables.map((table: BoardModel, index: number) => (
-                          <div key={index}>
-                            <Link
-                              to={`/board/${table.shortLink}`}
-                              aria-current={table.current ? "page" : undefined}
-                            >
-                              {table.name}
-                            </Link>
-                          </div>
-                        ))}
+                      {workspaces &&
+                        workspaces.map(
+                          (workspace: WorkSpaceModel, index: number) => (
+                            <div key={index}>
+                              <Link
+                                to={`/workspace/${workspace.id}`}
+                                aria-current={
+                                  workspace.current ? "page" : undefined
+                                }
+                              >
+                                {workspace.displayName}
+                              </Link>
+                            </div>
+                          )
+                        )}
                     </div>
                   </div>
                 </div>

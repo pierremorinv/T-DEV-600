@@ -3,4 +3,5 @@ export interface WorkSpaceModel {
   idBoards: string[];
   name: string;
   displayName: string;
+  current: boolean;
 }
