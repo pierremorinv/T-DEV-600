@@ -95,13 +95,15 @@ export default function Lane({
         className="p-4 grid gap-y-0 bg-gray text-gray2"
         placeholder={undefined}
       >
-        <div className="flex flex-row-reverse pr-1 pt-1">
+        <div className="flex justify-between">
+          <div></div>
+          <h2>{title}</h2>
           <VscChromeClose
-            className="cursor-pointer mr-2 text-gray2 hover:bg-gray2 hover:rounded-md"
+            className="cursor-pointer text-gray2 hover:bg-gray2 hover:rounded-md"
             onClick={() => putLane()}
           />
         </div>
-        <h2>{title}</h2>
+
         <input
           type="text"
           className="border border-gray2 rounded-md px-4 py-2 w-full bg-white mt-2 text-gray focus:outline-none focus:ring-2 focus:ring-gray2 focus:border-transparent"
