@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { VscChromeClose, VscListFlat } from "react-icons/vsc";
 import { VscQuote } from "react-icons/vsc";
 import useCards from "../../Services/Cards/FetchCards";
@@ -31,7 +31,9 @@ export default function Task({
 }: TaskModel) {
   const { refetch } = useCards(idList);
   const [size, setSize] = React.useState(null);
-  const [data, setData] = useState<TaskModel | null>(null);
+  const [memberIDs, setMembers] = React.useState();
+  const [idBoard, setidBoard] = React.useState("");
+  const [fullNames, setFullNames] = useState<Record<string, string>>({}); const [data, setData] = useState<TaskModel | null>(null);
   const handleOpen = (value: any) => setSize(value);
   const [open, setOpen] = React.useState(false);
   const handleOpend = () => setOpen((cur) => !cur);
@@ -48,6 +50,9 @@ export default function Task({
       const data = await res.json();
       setData(data);
       setInputValue(data.desc);
+      const idBoard = data.idBoard;
+      setidBoard(idBoard);
+      console.log(data);
       return data;
     } catch (error) {
       console.error(error);
@@ -79,7 +84,7 @@ export default function Task({
     }
   };
 
-  const deleteTask = (id: string) => {
+  const deleteTask = async (id: string) => {
     fetch(
       `https://api.trello.com/1/cards/${id}?&key=${apiKey}&token=${token}`,
       {
@@ -96,6 +101,79 @@ export default function Task({
         console.error(error);
       });
   };
+
+  useEffect(() => {
+    if (idBoard === "") return;
+    try {
+      fetch(
+        `https://api.trello.com/1/boards/${idBoard}/memberships?key=${apiKey}&token=${token}`
+      ).then((res) => {
+        if (!res.ok) {
+          throw new Error("Network response was not ok");
+        }
+        res.json().then((data) => {
+          const memberIds = data.map((member: { idMember: any; }) => member.idMember);
+          setMembers(memberIds)
+          getMembersFullName(memberIds);
+        });
+      });
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
+  }, [idBoard]);
+
+  const getMembersFullName = async (idMembers: string[]) => {
+    try {
+      const fullNameMap: Record<string, string> = {};
+
+      await Promise.all(idMembers.map(async (id) => {
+        const response = await fetch(
+          `https://api.trello.com/1/members/${id}?key=${apiKey}&token=${token}`
+        );
+
+        if (!response.ok) {
+          throw new Error(`Erreur lors de la récupération des informations pour l'ID ${id}`);
+        }
+
+        const data = await response.json();
+        fullNameMap[id] = data.fullName;
+      }));
+      setFullNames(fullNameMap);
+      return fullNameMap;
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
+  }
+
+  const putMembers = async (idmembers: string) => {
+    try {
+      const res = await fetch(
+        `https://api.trello.com/1/card/${id}/?key=${apiKey}&token=${token}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            idMembers
+              : idmembers,
+          }),
+        }
+      );
+      if (!res.ok) {
+        throw new Error("Network response was not ok");
+      }
+      getData();
+      return data;
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
+  };
+
+
 
   return (
     <div
@@ -126,8 +204,8 @@ export default function Task({
         </CardBody>
         <CardFooter className="pt-0" placeholder={undefined}>
           <Button
-            onClick={() => {
-              getData();
+            onClick={async () => {
+              await getData();
               handleOpen("lg");
             }}
             variant="gradient"
@@ -143,9 +221,20 @@ export default function Task({
           >
             <DialogHeader
               placeholder={undefined}
-              className="mt-1 text-gray pt-0"
+              className="mt-1 text-gray pt-0 flex justify-between"
             >
               {name}
+              {memberIDs !== null && ( // Vérifiez si memberIds est non null avant de rendre la liste
+                <div>
+                  <label htmlFor="memberSelect">Sélectionner un membre :</label>
+                  <select id="memberSelect" onChange={(e) => putMembers(e.target.value)}>
+                    <option value="">Choisissez un membre</option>
+                    {(memberIDs ?? []).map((memberID: string | number, index: number) => (
+                      <option key={index} value={memberID}>{fullNames[memberID]}</option>
+                    ))}
+                  </select>
+                </div>
+              )}
             </DialogHeader>
             <DialogBody placeholder={undefined}>
               <Typography
@@ -246,6 +335,7 @@ export default function Task({
               </Typography>
             </DialogBody>
             <DialogFooter placeholder={undefined}>
+              {/* ici */}
               <Button
                 variant="gradient"
                 className=" rounded-full hover:bg-gray2 text-gray items-center borde:none hover:border-gray2 flex gap-2 focus:outline-none"
