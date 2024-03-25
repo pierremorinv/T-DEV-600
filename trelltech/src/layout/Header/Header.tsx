@@ -32,8 +32,21 @@ export default function Header() {
                         tables.map((table: BoardModel, index: number) => (
                           <div key={index}>
                             <Link
+                              style={{
+                                color: "#16697A",
+                                textDecoration: "none",
+                                padding: "0.5rem 1rem",
+                                borderRadius: "0.25rem",
+                                fontSize: "1rem",
+                                fontWeight: "500",
+                                backgroundColor: "transparent",
+                                transition: "background-color 0.3s",
+                              }}
+                              className="hover:bg-gray-200"
                               to={`/board/${table.shortLink}`}
                               aria-current={table.current ? "page" : undefined}
+                              onMouseEnter={(e: { target: { style: { backgroundColor: string; }; }; }) => e.target.style.backgroundColor = "#EDE7E3"}
+                              onMouseLeave={(e: { target: { style: { backgroundColor: string; }; }; }) => e.target.style.backgroundColor = "transparent"}
                             >
                               {table.name}
                             </Link>
