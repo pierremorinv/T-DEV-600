@@ -31,6 +31,7 @@ export default function Task({
 }: TaskModel) {
   const { refetch } = useCards(idList);
   const [size, setSize] = React.useState(null);
+  const [memberIDs, setMembers] = React.useState();
   const [data, setData] = useState<TaskModel | null>(null);
   const handleOpen = (value: any) => setSize(value);
   const [open, setOpen] = React.useState(false);
@@ -46,6 +47,8 @@ export default function Task({
         throw new Error("Network response was not ok");
       }
       const data = await res.json();
+      const memberIds = data.idMembers;
+      setMembers(memberIds)
       setData(data);
       setInputValue(data.desc);
       return data;
@@ -97,6 +100,10 @@ export default function Task({
       });
   };
 
+  const getMembers(memberIDs: string){
+
+  }
+
   return (
     <div
       className="Task"
@@ -146,6 +153,17 @@ export default function Task({
               className="mt-1 text-gray pt-0"
             >
               {name}
+              {memberIDs !== null && ( // Vérifiez si memberIds est non null avant de rendre la liste
+                <div>
+                  <label htmlFor="memberSelect">Sélectionner un membre :</label>
+                  <select id="memberSelect" onChange={(e) => console.log(e.target.value)}>
+                    <option value="">Choisissez un membre</option>
+                    {(memberIDs ?? []).map((memberID: string | number, index: number) => (
+                      <option key={index} value={memberID}>{ }</option>
+                    ))}
+                  </select>
+                </div>
+              )}
             </DialogHeader>
             <DialogBody placeholder={undefined}>
               <Typography
