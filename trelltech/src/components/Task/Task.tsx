@@ -15,7 +15,6 @@ import {
   DialogBody,
   DialogFooter,
 } from "@material-tailwind/react";
-import "./Task.css";
 import { TaskModel } from "../../models/TaskModel";
 import Comments from "../Comments/Comment";
 
@@ -33,7 +32,8 @@ export default function Task({
   const [size, setSize] = React.useState(null);
   const [memberIDs, setMembers] = React.useState();
   const [idBoard, setidBoard] = React.useState("");
-  const [fullNames, setFullNames] = useState<Record<string, string>>({}); const [data, setData] = useState<TaskModel | null>(null);
+  const [fullNames, setFullNames] = useState<Record<string, string>>({});
+  const [data, setData] = useState<TaskModel | null>(null);
   const handleOpen = (value: any) => setSize(value);
   const [open, setOpen] = React.useState(false);
   const handleOpend = () => setOpen((cur) => !cur);
@@ -112,8 +112,10 @@ export default function Task({
           throw new Error("Network response was not ok");
         }
         res.json().then((data) => {
-          const memberIds = data.map((member: { idMember: any; }) => member.idMember);
-          setMembers(memberIds)
+          const memberIds = data.map(
+            (member: { idMember: any }) => member.idMember
+          );
+          setMembers(memberIds);
           getMembersFullName(memberIds);
         });
       });
@@ -127,25 +129,29 @@ export default function Task({
     try {
       const fullNameMap: Record<string, string> = {};
 
-      await Promise.all(idMembers.map(async (id) => {
-        const response = await fetch(
-          `https://api.trello.com/1/members/${id}?key=${apiKey}&token=${token}`
-        );
+      await Promise.all(
+        idMembers.map(async (id) => {
+          const response = await fetch(
+            `https://api.trello.com/1/members/${id}?key=${apiKey}&token=${token}`
+          );
 
-        if (!response.ok) {
-          throw new Error(`Erreur lors de la récupération des informations pour l'ID ${id}`);
-        }
+          if (!response.ok) {
+            throw new Error(
+              `Erreur lors de la récupération des informations pour l'ID ${id}`
+            );
+          }
 
-        const data = await response.json();
-        fullNameMap[id] = data.fullName;
-      }));
+          const data = await response.json();
+          fullNameMap[id] = data.fullName;
+        })
+      );
       setFullNames(fullNameMap);
       return fullNameMap;
     } catch (error) {
       console.error(error);
       throw error;
     }
-  }
+  };
 
   const putMembers = async (idmembers: string) => {
     try {
@@ -157,8 +163,7 @@ export default function Task({
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            idMembers
-              : idmembers,
+            idMembers: idmembers,
           }),
         }
       );
@@ -172,8 +177,6 @@ export default function Task({
       throw error;
     }
   };
-
-
 
   return (
     <div
@@ -227,11 +230,18 @@ export default function Task({
               {memberIDs !== null && ( // Vérifiez si memberIds est non null avant de rendre la liste
                 <div>
                   <label htmlFor="memberSelect">Sélectionner un membre :</label>
-                  <select id="memberSelect" onChange={(e) => putMembers(e.target.value)}>
+                  <select
+                    id="memberSelect"
+                    onChange={(e) => putMembers(e.target.value)}
+                  >
                     <option value="">Choisissez un membre</option>
-                    {(memberIDs ?? []).map((memberID: string | number, index: number) => (
-                      <option key={index} value={memberID}>{fullNames[memberID]}</option>
-                    ))}
+                    {(memberIDs ?? []).map(
+                      (memberID: string | number, index: number) => (
+                        <option key={index} value={memberID}>
+                          {fullNames[memberID]}
+                        </option>
+                      )
+                    )}
                   </select>
                 </div>
               )}

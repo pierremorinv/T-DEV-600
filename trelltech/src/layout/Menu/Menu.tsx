@@ -121,7 +121,7 @@ export default function Menu() {
             placeholder="Nom du WorkSpace"
             value={workspaceName}
             onChange={(e) => setWorkspaceName(e.target.value)}
-            className="p-2 border border-gray-300 rounded mb-2 w-full"
+            className="p-2 border border-gray-300 rounded mb-2 w-full text-gray"
           />
           <button
             onClick={handleCreateWorkSpace}

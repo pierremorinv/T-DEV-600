@@ -1,8 +1,6 @@
-body {
-  margin: 0; /* Add this line */
-  height: 100vh;
-  overflow-x: auto;
-}
 .Board {
   display: flex;
+  overflow-x: scroll;
+  min-height: 100vh;
+  min-width: 100vh;
 }
