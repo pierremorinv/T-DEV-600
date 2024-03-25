@@ -5,6 +5,6 @@ body {
 }
 .Board {
   display: flex;
-  background-image: url(../../public/catbg.jpg);
-  height: 100vh;
+  background-image: url(../../public/bg.jpg);
 }
+
