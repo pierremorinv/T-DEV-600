@@ -8,7 +8,6 @@ import { useState } from "react";
 import { VscChromeClose } from "react-icons/vsc";
 import { useParams } from "react-router-dom";
 
-
 interface LaneProps {
   id: string;
   key: number;
@@ -117,30 +116,25 @@ export default function Lane({
         />
         {data ? (
           (console.log("data :" + data.length),
-            data
-              .filter((card: TaskModel) => card.idList === LaneId)
+          data
+            .filter((card: TaskModel) => card.idList === LaneId)
 
-              .map((card: TaskModel, i: number) => {
-                return (
-                  console.log(
-                    card.idList + " " + boardId + " " + card.idList === boardId
-                  ),
-                  (
-                    <Task
-                      key={i}
-                      id={card.id}
-                      name={card.name}
-                      idList={boardId}
-                      desc={card.desc}
-                      handleOnDragStart={handleOnDragStart}
-                      handleOnDragOver={handleOnDragOver}
-                      handleOnDrop={(event, laneId) =>
-                        handleOnDrop(event, laneId.toString())
-                      }
-                    />
-                  )
-                );
-              }))
+            .map((card: TaskModel, i: number) => {
+              return (
+                <Task
+                  key={i}
+                  id={card.id}
+                  name={card.name}
+                  idList={boardId}
+                  desc={card.desc}
+                  handleOnDragStart={handleOnDragStart}
+                  handleOnDragOver={handleOnDragOver}
+                  handleOnDrop={(event, laneId) =>
+                    handleOnDrop(event, laneId.toString())
+                  }
+                />
+              );
+            }))
         ) : (
           <div>Loading... ",</div>
         )}

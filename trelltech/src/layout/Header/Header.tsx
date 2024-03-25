@@ -34,25 +34,16 @@ export default function Header() {
                   <div className="hidden sm:ml-6 sm:block">
                     <div className="flex space-x-4">
                       {tables &&
-                        tables.map(
-                          (table: BoardModel, index: number) => (
-                            console.log(
-                              "L'id de la board est :" + table.shortLink
-                            ),
-                            (
-                              <div key={index}>
-                                <Link
-                                  to={`/board/${table.shortLink}`}
-                                  aria-current={
-                                    table.current ? "page" : undefined
-                                  }
-                                >
-                                  {table.name}
-                                </Link>
-                              </div>
-                            )
-                          )
-                        )}
+                        tables.map((table: BoardModel, index: number) => (
+                          <div key={index}>
+                            <Link
+                              to={`/board/${table.shortLink}`}
+                              aria-current={table.current ? "page" : undefined}
+                            >
+                              {table.name}
+                            </Link>
+                          </div>
+                        ))}
                     </div>
                   </div>
                 </div>
