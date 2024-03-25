@@ -5,6 +5,4 @@ body {
 }
 .Board {
   display: flex;
-  background-image: url(../../public/bg.jpg);
 }
-

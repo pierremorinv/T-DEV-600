@@ -1,8 +1,8 @@
 import { useState } from "react";
 import "./Board.css";
-import useTable from "../../Services/FetchTables";
-import useBoards from "../../Services/FetchBoard";
-import useCards from "../../Services/FetchCards"; // Suppose you have a service to fetch tasks
+import useTable from "../../Services/WorkSpaces/FetchTables";
+import useBoards from "../../Services/Boards/FetchBoard";
+import useCards from "../../Services/Cards/FetchCards"; // Suppose you have a service to fetch tasks
 import Lane from "../Lane/Lane";
 import { LaneModel } from "../../models/LaneModel";
 import { TaskModel } from "../../models/TaskModel"; // Suppose you have a model for tasks

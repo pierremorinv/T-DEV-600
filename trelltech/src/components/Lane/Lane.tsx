@@ -1,6 +1,6 @@
 import "./Lane.css";
-import useCards from "../../Services/FetchCards";
-import useBoards from "../../Services/FetchBoard";
+import useCards from "../../Services/Cards/FetchCards";
+import useBoards from "../../Services/Boards/FetchBoard";
 import Task from "../Task/Task";
 import { TaskModel } from "../../models/TaskModel";
 import { Card } from "@material-tailwind/react";

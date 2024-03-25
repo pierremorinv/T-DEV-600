@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { VscChromeClose, VscListFlat } from "react-icons/vsc";
 import { VscQuote } from "react-icons/vsc";
-import useCards from "../../Services/FetchCards";
+import useCards from "../../Services/Cards/FetchCards";
 
 import {
   Card,
