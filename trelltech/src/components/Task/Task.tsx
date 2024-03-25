@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { VscChromeClose, VscListFlat } from "react-icons/vsc";
 import { VscQuote } from "react-icons/vsc";
 import useCards from "../../Services/FetchCards";
@@ -32,7 +32,8 @@ export default function Task({
   const { refetch } = useCards(idList);
   const [size, setSize] = React.useState(null);
   const [memberIDs, setMembers] = React.useState();
-  const [data, setData] = useState<TaskModel | null>(null);
+  const [idBoard, setidBoard] = React.useState("");
+  const [fullNames, setFullNames] = useState<Record<string, string>>({}); const [data, setData] = useState<TaskModel | null>(null);
   const handleOpen = (value: any) => setSize(value);
   const [open, setOpen] = React.useState(false);
   const handleOpend = () => setOpen((cur) => !cur);
@@ -47,10 +48,10 @@ export default function Task({
         throw new Error("Network response was not ok");
       }
       const data = await res.json();
-      const memberIds = data.idMembers;
-      setMembers(memberIds)
       setData(data);
       setInputValue(data.desc);
+      const idBoard = data.idBoard;
+      setidBoard(idBoard);
       return data;
     } catch (error) {
       console.error(error);
@@ -82,7 +83,7 @@ export default function Task({
     }
   };
 
-  const deleteTask = (id: string) => {
+  const deleteTask = async (id: string) => {
     fetch(
       `https://api.trello.com/1/cards/${id}?&key=${apiKey}&token=${token}`,
       {
@@ -100,9 +101,52 @@ export default function Task({
       });
   };
 
-  const getMembers(memberIDs: string){
+  useEffect(() => {
+    if (idBoard === "") return;
+    try {
+      fetch(
+        `https://api.trello.com/1/boards/${idBoard}/memberships?key=${apiKey}&token=${token}`
+      ).then((res) => {
+        if (!res.ok) {
+          throw new Error("Network response was not ok");
+        }
+        res.json().then((data) => {
+          const memberIds = data.map((member: { idMember: any; }) => member.idMember);
+          setMembers(memberIds)
+          getMembersFullName(memberIds);
+        });
+      });
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
+  }, [idBoard]);
 
+  const getMembersFullName = async (idMembers: string[]) => {
+    try {
+      const fullNameMap: Record<string, string> = {};
+
+      await Promise.all(idMembers.map(async (id) => {
+        const response = await fetch(
+          `https://api.trello.com/1/members/${id}?key=${apiKey}&token=${token}`
+        );
+
+        if (!response.ok) {
+          throw new Error(`Erreur lors de la récupération des informations pour l'ID ${id}`);
+        }
+
+        const data = await response.json();
+        fullNameMap[id] = data.fullName;
+      }));
+      setFullNames(fullNameMap);
+      return fullNameMap;
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
   }
+
+
 
   return (
     <div
@@ -133,8 +177,8 @@ export default function Task({
         </CardBody>
         <CardFooter className="pt-0" placeholder={undefined}>
           <Button
-            onClick={() => {
-              getData();
+            onClick={async () => {
+              await getData();
               handleOpen("lg");
             }}
             variant="gradient"
@@ -150,7 +194,7 @@ export default function Task({
           >
             <DialogHeader
               placeholder={undefined}
-              className="mt-1 text-gray pt-0"
+              className="mt-1 text-gray pt-0 flex justify-between"
             >
               {name}
               {memberIDs !== null && ( // Vérifiez si memberIds est non null avant de rendre la liste
@@ -159,7 +203,7 @@ export default function Task({
                   <select id="memberSelect" onChange={(e) => console.log(e.target.value)}>
                     <option value="">Choisissez un membre</option>
                     {(memberIDs ?? []).map((memberID: string | number, index: number) => (
-                      <option key={index} value={memberID}>{ }</option>
+                      <option key={index} value={memberID}>{fullNames[memberID]}</option>
                     ))}
                   </select>
                 </div>
