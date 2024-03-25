@@ -8,13 +8,18 @@ import { LaneModel } from "../../models/LaneModel";
 import { TaskModel } from "../../models/TaskModel"; // Suppose you have a model for tasks
 import { useParams } from "react-router-dom";
 import { Card, CardBody, Typography } from "@material-tailwind/react";
+import Header from "../../layout/Header/Header";
 
 export default function Board() {
   const [Tasks, setTasks] = useState<TaskModel[]>([]);
   const [listInputValue, setlistInputValue] = useState<string>("");
   const { data: tables } = useTable();
   const { shortLink = "defaultShortLink" } = useParams<{ shortLink: string }>();
-  const { data: lanes, status: lanesStatus, refetch: refetchboard } = useBoards(shortLink);
+  const {
+    data: lanes,
+    status: lanesStatus,
+    refetch: refetchboard,
+  } = useBoards(shortLink);
   const {
     data: tasks,
     status: tasksStatus,
@@ -23,13 +28,6 @@ export default function Board() {
   console.log("Tasks:", tasks); // Log the tasks data
   const apiKey: string = import.meta.env.VITE_APP_TRELLO_API_KEY ?? "";
   const token: string = import.meta.env.VITE_APP_TOKEN ?? "";
-
-
-  // useEffect(() => {
-  //   if (tasksStatus === "success") {
-  //     setTasks(tasks);
-  //   }
-  // });
 
   const updateTask = (id: string, laneId: string) => {
     const url = `https://api.trello.com/1/cards/${id}?key=${apiKey}&token=${token}`;
@@ -92,7 +90,9 @@ export default function Board() {
 
   const postList = async (listInputValue: string) => {
     if (tables) {
-      const tableId = tables.find((table: { shortLink: string; }) => table.shortLink === shortLink)?.id;
+      const tableId = tables.find(
+        (table: { shortLink: string }) => table.shortLink === shortLink
+      )?.id;
       try {
         const res = await fetch(
           `https://api.trello.com/1/lists?name=${listInputValue}&idBoard=${tableId}&pos=bottom&key=${apiKey}&token=${token}`,
@@ -118,53 +118,49 @@ export default function Board() {
   };
 
   return (
-    <div className="Board">
-      {lanesArray &&
-        lanesArray.map((lane: LaneModel, i: number) => (
-          <Lane
-            key={i}
-            id={lane.id}
-            boardId={shortLink}
-            LaneId={lane.id} // Ajoutez cette ligne
-            title={lane.name}
-            tasks={Tasks.filter((task) => task.idList === lane.id)} // Utilisez lane.id ici
-            handleOnDragStart={handleOnDragStart}
-            handleOnDragOver={handleOnDragOver}
-            handleOnDrop={(event) => handleOnDrop(event, lane.id)} // Utilisez lane.id ici
-          />
-        ))}
-      <Card
-        className="text-gray h-40"
-        style={{ marginTop: "26px" }}
-        placeholder={undefined}
-      >
-        <CardBody
-          className="flex flex-col gap-4"
+    <div>
+      <Header />
+      <div className="Board">
+        {lanesArray &&
+          lanesArray.map((lane: LaneModel, i: number) => (
+            <Lane
+              key={i}
+              id={lane.id}
+              boardId={shortLink}
+              LaneId={lane.id} // Ajoutez cette ligne
+              title={lane.name}
+              tasks={Tasks.filter((task) => task.idList === lane.id)} // Utilisez lane.id ici
+              handleOnDragStart={handleOnDragStart}
+              handleOnDragOver={handleOnDragOver}
+              handleOnDrop={(event) => handleOnDrop(event, lane.id)} // Utilisez lane.id ici
+            />
+          ))}
+        <Card
+          className="text-gray h-40"
+          style={{ marginTop: "26px" }}
           placeholder={undefined}
         >
-          <Typography
-            variant="h4"
-            color="blue-gray"
-            placeholder={undefined}
-          >
-            Add a new list...
-          </Typography>
-          <div>
-            <input
-              type="text"
-              value={listInputValue}
-              className="border border-gray-300 rounded-md px-4 py-2 w-full bg-white"
-              onChange={(e) => setlistInputValue(e.target.value)}
-              onKeyPress={(e) => {
-                if (e.key === 'Enter') {
-                  postList(listInputValue);
-                  setlistInputValue('');
-                }
-              }}
-            />
-          </div>
-        </CardBody>
-      </Card>
+          <CardBody className="flex flex-col gap-4" placeholder={undefined}>
+            <Typography variant="h4" color="blue-gray" placeholder={undefined}>
+              Add a new list...
+            </Typography>
+            <div>
+              <input
+                type="text"
+                value={listInputValue}
+                className="border border-gray-300 rounded-md px-4 py-2 w-full bg-white"
+                onChange={(e) => setlistInputValue(e.target.value)}
+                onKeyPress={(e) => {
+                  if (e.key === "Enter") {
+                    postList(listInputValue);
+                    setlistInputValue("");
+                  }
+                }}
+              />
+            </div>
+          </CardBody>
+        </Card>
+      </div>
     </div>
   );
 }
