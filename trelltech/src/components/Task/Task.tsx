@@ -215,10 +215,6 @@ export default function Task({
                                   className=" rounded-full h-10 hover:bg-gray2 text-gray items-center borde:none hover:border-gray2 flex gap-2 focus:outline-none"
                                   onClick={() => {
                                     putData(inputValue);
-                                    console.log(
-                                      "Valeur de l'input validée :",
-                                      inputValue
-                                    );
                                     handleOpend();
                                   }}
                                   placeholder={undefined}

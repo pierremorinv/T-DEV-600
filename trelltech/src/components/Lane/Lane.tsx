@@ -1,9 +1,13 @@
 import "./Lane.css";
 import useCards from "../../Services/FetchCards";
+import useBoards from "../../Services/FetchBoard";
 import Task from "../Task/Task";
 import { TaskModel } from "../../models/TaskModel";
 import { Card } from "@material-tailwind/react";
 import { useState } from "react";
+import { VscChromeClose } from "react-icons/vsc";
+import { useParams } from "react-router-dom";
+
 
 interface LaneProps {
   id: string;
@@ -30,6 +34,8 @@ export default function Lane({
 }: LaneProps) {
   const { data, status, refetch } = useCards(boardId);
   const [taskInputValue, settaskInputValue] = useState<string>("");
+  const { shortLink = "defaultShortLink" } = useParams<{ shortLink: string }>();
+  const { refetch: refetchboard } = useBoards(shortLink);
 
   if (status === "loading") {
     return <div>Loading...</div>;
@@ -54,8 +60,25 @@ export default function Lane({
       if (!res.ok) {
         throw new Error("Network response was not ok");
       }
-      console.log("boardId: ", taskInputValue);
       refetch();
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
+  };
+
+  const putLane = async () => {
+    try {
+      const res = await fetch(
+        `https://api.trello.com/1/lists/${LaneId}/closed?value=true&key=${apiKey}&token=${token}`,
+        {
+          method: "PUT",
+        }
+      );
+      if (!res.ok) {
+        throw new Error("Network response was not ok");
+      }
+      refetchboard();
     } catch (error) {
       console.error(error);
       throw error;
@@ -72,12 +95,18 @@ export default function Lane({
         className="p-4 grid gap-y-0 bg-gray text-gray2"
         placeholder={undefined}
       >
+        <div className="flex flex-row-reverse pr-1 pt-1">
+          <VscChromeClose
+            className="cursor-pointer mr-2 text-gray2 hover:bg-gray2 hover:rounded-md"
+            onClick={() => putLane()}
+          />
+        </div>
         <h2>{title}</h2>
         <input
           type="text"
           className="border border-gray2 rounded-md px-4 py-2 w-full bg-white mt-2 text-gray focus:outline-none focus:ring-2 focus:ring-gray2 focus:border-transparent"
           placeholder="Add a task..."
-          // value={taskInputValue}
+          value={taskInputValue}
           onChange={(e) => settaskInputValue(e.target.value)}
           onKeyPress={(e) => {
             if (e.key === "Enter") {
@@ -88,30 +117,30 @@ export default function Lane({
         />
         {data ? (
           (console.log("data :" + data.length),
-          data
-            .filter((card: TaskModel) => card.idList === LaneId)
+            data
+              .filter((card: TaskModel) => card.idList === LaneId)
 
-            .map((card: TaskModel, i: number) => {
-              return (
-                console.log(
-                  card.idList + " " + boardId + " " + card.idList === boardId
-                ),
-                (
-                  <Task
-                    key={i}
-                    id={card.id}
-                    name={card.name}
-                    idList={boardId}
-                    desc={card.desc}
-                    handleOnDragStart={handleOnDragStart}
-                    handleOnDragOver={handleOnDragOver}
-                    handleOnDrop={(event, laneId) =>
-                      handleOnDrop(event, laneId.toString())
-                    }
-                  />
-                )
-              );
-            }))
+              .map((card: TaskModel, i: number) => {
+                return (
+                  console.log(
+                    card.idList + " " + boardId + " " + card.idList === boardId
+                  ),
+                  (
+                    <Task
+                      key={i}
+                      id={card.id}
+                      name={card.name}
+                      idList={boardId}
+                      desc={card.desc}
+                      handleOnDragStart={handleOnDragStart}
+                      handleOnDragOver={handleOnDragOver}
+                      handleOnDrop={(event, laneId) =>
+                        handleOnDrop(event, laneId.toString())
+                      }
+                    />
+                  )
+                );
+              }))
         ) : (
           <div>Loading... ",</div>
         )}
