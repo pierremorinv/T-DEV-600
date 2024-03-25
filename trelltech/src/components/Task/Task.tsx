@@ -52,6 +52,7 @@ export default function Task({
       setInputValue(data.desc);
       const idBoard = data.idBoard;
       setidBoard(idBoard);
+      console.log(data);
       return data;
     } catch (error) {
       console.error(error);
@@ -146,6 +147,32 @@ export default function Task({
     }
   }
 
+  const putMembers = async (idmembers: string) => {
+    try {
+      const res = await fetch(
+        `https://api.trello.com/1/card/${id}/?key=${apiKey}&token=${token}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            idMembers
+              : idmembers,
+          }),
+        }
+      );
+      if (!res.ok) {
+        throw new Error("Network response was not ok");
+      }
+      getData();
+      return data;
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
+  };
+
 
 
   return (
@@ -200,7 +227,7 @@ export default function Task({
               {memberIDs !== null && ( // Vérifiez si memberIds est non null avant de rendre la liste
                 <div>
                   <label htmlFor="memberSelect">Sélectionner un membre :</label>
-                  <select id="memberSelect" onChange={(e) => console.log(e.target.value)}>
+                  <select id="memberSelect" onChange={(e) => putMembers(e.target.value)}>
                     <option value="">Choisissez un membre</option>
                     {(memberIDs ?? []).map((memberID: string | number, index: number) => (
                       <option key={index} value={memberID}>{fullNames[memberID]}</option>
@@ -308,6 +335,7 @@ export default function Task({
               </Typography>
             </DialogBody>
             <DialogFooter placeholder={undefined}>
+              {/* ici */}
               <Button
                 variant="gradient"
                 className=" rounded-full hover:bg-gray2 text-gray items-center borde:none hover:border-gray2 flex gap-2 focus:outline-none"
