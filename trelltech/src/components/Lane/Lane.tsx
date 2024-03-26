@@ -1,6 +1,6 @@
 import "./Lane.css";
-import useCards from "../../Services/FetchCards";
-import useBoards from "../../Services/FetchBoard";
+import useCards from "../../Services/Cards/FetchCards";
+import useBoards from "../../Services/Boards/FetchBoard";
 import Task from "../Task/Task";
 import { TaskModel } from "../../models/TaskModel";
 import { Card } from "@material-tailwind/react";
@@ -94,16 +94,18 @@ export default function Lane({
         className="p-4 grid gap-y-0 bg-gray text-gray2"
         placeholder={undefined}
       >
-        <div className="flex flex-row-reverse pr-1 pt-1">
+        <div className="flex justify-between">
+          <div></div>
+          <h2>{title}</h2>
           <VscChromeClose
-            className="cursor-pointer mr-2 text-gray2 hover:bg-gray2 hover:rounded-md"
+            className="cursor-pointer text-gray2 hover:bg-gray2 hover:rounded-md"
             onClick={() => putLane()}
           />
         </div>
-        <h2>{title}</h2>
+
         <input
           type="text"
-          className="border border-gray2 rounded-md px-4 py-2 w-full bg-white mt-2 text-gray focus:outline-none focus:ring-2 focus:ring-gray2 focus:border-transparent"
+          className="hover:bg-gray2 border border-gray2 rounded-md px-4 py-2 w-full bg-white mt-2 text-gray focus:outline-none focus:ring-2 focus:ring-gray2 focus:border-transparent"
           placeholder="Add a task..."
           value={taskInputValue}
           onChange={(e) => settaskInputValue(e.target.value)}
@@ -116,25 +118,25 @@ export default function Lane({
         />
         {data ? (
           (console.log("data :" + data.length),
-          data
-            .filter((card: TaskModel) => card.idList === LaneId)
+            data
+              .filter((card: TaskModel) => card.idList === LaneId)
 
-            .map((card: TaskModel, i: number) => {
-              return (
-                <Task
-                  key={i}
-                  id={card.id}
-                  name={card.name}
-                  idList={boardId}
-                  desc={card.desc}
-                  handleOnDragStart={handleOnDragStart}
-                  handleOnDragOver={handleOnDragOver}
-                  handleOnDrop={(event, laneId) =>
-                    handleOnDrop(event, laneId.toString())
-                  }
-                />
-              );
-            }))
+              .map((card: TaskModel, i: number) => {
+                return (
+                  <Task
+                    key={i}
+                    id={card.id}
+                    name={card.name}
+                    idList={boardId}
+                    desc={card.desc}
+                    handleOnDragStart={handleOnDragStart}
+                    handleOnDragOver={handleOnDragOver}
+                    handleOnDrop={(event, laneId) =>
+                      handleOnDrop(event, laneId.toString())
+                    }
+                  />
+                );
+              }))
         ) : (
           <div>Loading... ",</div>
         )}
